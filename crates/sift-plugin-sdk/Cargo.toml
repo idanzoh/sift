@@ -1,0 +1,14 @@
+[package]
+name = "sift-plugin-sdk"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Rust SDK for building Sift provider plugins: the Plugin trait, the NDJSON JSON-RPC serve loop, item/action helpers and typed re-exports of the shared result model."
+
+[dependencies]
+sift-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true

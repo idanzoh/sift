@@ -1,0 +1,408 @@
+/* ==========================================================================
+   Sift for Windows — glass design tokens
+   GENERATED FILE — edit design/design-tokens.json and run proto/gen_tokens.py.
+   Generated 2026-12-22 · version 0.1.0
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-display: "Segoe UI Variable Display", "Segoe UI Variable", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-text: "Segoe UI Variable Text", "Segoe UI Variable", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Code", "Cascadia Mono", "Consolas", ui-monospace, "SFMono-Regular", monospace;
+  --text-query-size: 24px;
+  --text-query-weight: 600;
+  --text-query-tracking: -0.022em;
+  --text-preview-title-size: 18px;
+  --text-result-title-size: 14.5px;
+  --text-body-size: 12.5px;
+  --text-section-size: 12.5px;
+  --text-caption-size: 11.5px;
+
+  /* Geometry */
+  --radius-panel: 32px;
+  --radius-quicklook: 34px;
+  --radius-settings: 28px;
+  --radius-quickkeys: 32px;
+  --radius-card: 16px;
+  --radius-row: 14px;
+  --radius-badge: 11px;
+  --radius-chip: 9px;
+  --radius-pill: 999px;
+  --corner-shape: rounded-box;
+
+  --panel-width-idle: 680px;
+  --panel-width-results: 680px;
+  --panel-width-preview: 1040px;
+  --panel-width-apps: 780px;
+  --panel-width-files: 820px;
+  --panel-width-actions: 700px;
+  --panel-width-clipboard: 1040px;
+  --panel-top: 132px;
+  --panel-preview-body-height: 544px;
+  --search-row-height: 68px;
+  --chips-row-height: 46px;
+  --panel-footer-height: 40px;
+  --preview-width: 360px;
+  --mode-circle-size: 52px;
+  --quicklook-width: 820px;
+  --quicklook-height: 642px;
+  --quicklook-top: 98px;
+  --settings-width: 1032px;
+  --settings-height: 708px;
+  --settings-top: 96px;
+  --quickkeys-width: 524px;
+  --taskbar-height: 48px;
+  --desktop-width: 1440px;
+  --desktop-height: 900px;
+
+  /* Motion */
+  --dur-instant: 90ms;
+  --dur-fast: 160ms;
+  --dur-base: 240ms;
+  --dur-panel: 320ms;
+  --dur-slow: 460ms;
+  --dur-glide: 190ms;
+  --dur-wallpaper: 520ms;
+  --ease-out: cubic-bezier(0.22, 0.90, 0.28, 1);
+  --ease-in: cubic-bezier(0.40, 0, 0.90, 0.30);
+  --ease-spring: cubic-bezier(0.20, 0.90, 0.25, 1.06);
+  --ease-spring-soft: cubic-bezier(0.24, 0.86, 0.26, 1.02);
+  --ease-glide: cubic-bezier(0.20, 0.85, 0.25, 1);
+
+  /* Z-index */
+  --z-wallpaper: 0;
+  --z-taskbar: 25;
+  --z-sift: 30;
+  --z-scrim: 35;
+  --z-quicklook: 40;
+  --z-quickkeys: 45;
+  --z-settings: 50;
+  --z-menu: 60;
+  --z-toast: 70;
+  --z-lab-toggle: 90;
+  --z-lab-drawer: 95;
+
+  /* HyperGlass scalar tokens (full LookParams, lens, spring and tone live in design-tokens.json → material) */
+  --glass-panel-radius: 32px;
+  --glass-quicklook-radius: 34px;
+  --glass-settings-radius: 28px;
+  --glass-quickkeys-radius: 32px;
+  --glass-rim: 0.25;
+  --glass-rim-width: 0.3px;
+  --glass-shade: 0.03;
+  --glass-light-angle: -135deg;
+  --glass-frost-default: 52;
+  --glass-tint-default: 50;
+  --glass-refraction-default: 67;
+  --glass-saturation-default: 62;
+  --glass-lens-frost: 4.0;
+  --glass-lens-zoom: 1.04;
+  --glass-lens-highlight: 0.6;
+  --glass-tone-dark-text-above: 0.58;
+  --glass-tone-light-text-below: 0.46;
+}
+
+/* Semantic palette — light is the default fallback for standalone use */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --ink: #0b0f17;
+  --ink-2: #252e3d;
+  --ink-3: #2b3547;
+  --ink-4: #3a4558;
+  --ink-placeholder: #232c3b;
+  --accent: #003a9e;
+  --accent-strong: #002f85;
+  --accent-soft: rgba(0, 58, 158, 0.12);
+  --on-accent: #ffffff;
+  --hair: rgba(13, 22, 42, 0.10);
+  --hair-2: rgba(13, 22, 42, 0.16);
+  --hair-3: rgba(13, 22, 42, 0.28);
+  --hover: rgba(13, 22, 42, 0.055);
+  --pressed: rgba(13, 22, 42, 0.10);
+  --selected: rgba(255, 255, 255, 0.56);
+  --selected-line: rgba(255, 255, 255, 0.86);
+  --sel-bg: rgba(255, 255, 255, 0.56);
+  --sel-ink: #0b0f17;
+  --sel-ink-2: #252e3d;
+  --sel-ink-3: #2b3547;
+  --chip-bg: rgba(255, 255, 255, 0.36);
+  --chip-bg-active: rgba(255, 255, 255, 0.82);
+  --chip-ink: #252e3d;
+  --chip-ink-active: #10141d;
+  --chip-line: rgba(13, 22, 42, 0.07);
+  --pill-bg: rgba(13, 22, 42, 0.065);
+  --pill-bg-strong: rgba(13, 22, 42, 0.11);
+  --pill-line: rgba(13, 22, 42, 0.07);
+  --recess: rgba(255, 255, 255, 0.40);
+  --recess-2: rgba(255, 255, 255, 0.64);
+  --recess-line: rgba(255, 255, 255, 0.62);
+  --footer-bg: rgba(255, 255, 255, 0.12);
+  --kbd-bg: rgba(255, 255, 255, 0.58);
+  --kbd-ink: #252e3d;
+  --kbd-line: rgba(13, 22, 42, 0.13);
+  --menu-bg: rgba(249, 250, 254, 0.88);
+  --menu-ink: #10141d;
+  --toast-bg: rgba(19, 23, 33, 0.92);
+  --toast-ink: #f7f9fd;
+  --scrim: rgba(6, 12, 24, 0.26);
+  --scrim-soft: rgba(6, 12, 24, 0.14);
+  --glass-fallback: rgba(242, 245, 252, 0.84);
+  --glass-edge: rgba(255, 255, 255, 0.68);
+  --shadow-far: rgba(6, 14, 32, 0.46);
+  --shadow-near: rgba(6, 14, 32, 0.24);
+  --shadow-soft: 0 4px 22px rgba(0, 0, 0, 0.26);
+  --row-icon-shadow: 0 2px 6px rgba(15, 25, 45, 0.20), 0 0 0 0.5px rgba(15, 25, 45, 0.10);
+  --thumb-shadow: 0 4px 12px rgba(15, 25, 45, 0.18), 0 0 0 0.5px rgba(15, 25, 45, 0.10);
+  --focus-ring: #003a9e;
+  --focus-ring-soft: rgba(0, 58, 158, 0.22);
+  --danger: #b3261e;
+  --success: #0b6b43;
+  --warning: #8a5200;
+  --scroll-thumb: rgba(20, 30, 50, 0.22);
+  --scroll-thumb-hover: rgba(20, 30, 50, 0.36);
+  --tb-bg: rgba(238, 243, 251, 0.62);
+  --tb-ink: rgba(16, 22, 34, 0.86);
+  --tb-hover: rgba(255, 255, 255, 0.42);
+  --tb-line: rgba(255, 255, 255, 0.45);
+  --tb-active: rgba(255, 255, 255, 0.55);
+  --dt-ink: rgba(255, 255, 255, 0.96);
+  --dt-shadow: 0 1px 5px rgba(0, 0, 0, 0.55), 0 0 14px rgba(0, 0, 0, 0.28);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #ffffff;
+  --ink-2: #f1f5fb;
+  --ink-3: #e5ecf6;
+  --ink-4: #d5deeb;
+  --ink-placeholder: rgba(241, 245, 251, 0.92);
+  --accent: #cfe8ff;
+  --accent-strong: #eef7ff;
+  --accent-soft: rgba(207, 232, 255, 0.18);
+  --on-accent: #04101f;
+  --hair: rgba(255, 255, 255, 0.11);
+  --hair-2: rgba(255, 255, 255, 0.18);
+  --hair-3: rgba(255, 255, 255, 0.30);
+  --hover: rgba(255, 255, 255, 0.075);
+  --pressed: rgba(255, 255, 255, 0.13);
+  --selected: rgba(255, 255, 255, 0.145);
+  --selected-line: rgba(255, 255, 255, 0.25);
+  --sel-bg: rgba(255, 255, 255, 0.145);
+  --sel-ink: #ffffff;
+  --sel-ink-2: #f1f5fb;
+  --sel-ink-3: #e5ecf6;
+  --chip-bg: rgba(255, 255, 255, 0.085);
+  --chip-bg-active: rgba(255, 255, 255, 0.20);
+  --chip-ink: #e5ecf6;
+  --chip-ink-active: #ffffff;
+  --chip-line: rgba(255, 255, 255, 0.08);
+  --pill-bg: rgba(255, 255, 255, 0.10);
+  --pill-bg-strong: rgba(255, 255, 255, 0.16);
+  --pill-line: rgba(255, 255, 255, 0.10);
+  --recess: rgba(255, 255, 255, 0.085);
+  --recess-2: rgba(255, 255, 255, 0.13);
+  --recess-line: rgba(255, 255, 255, 0.16);
+  --footer-bg: rgba(255, 255, 255, 0.035);
+  --kbd-bg: rgba(255, 255, 255, 0.11);
+  --kbd-ink: #e5ecf6;
+  --kbd-line: rgba(255, 255, 255, 0.14);
+  --menu-bg: rgba(28, 33, 46, 0.92);
+  --menu-ink: #f7f9fd;
+  --toast-bg: rgba(246, 248, 253, 0.95);
+  --toast-ink: #10141d;
+  --scrim: rgba(3, 7, 16, 0.42);
+  --scrim-soft: rgba(3, 7, 16, 0.26);
+  --glass-fallback: rgba(20, 24, 35, 0.84);
+  --glass-edge: rgba(255, 255, 255, 0.22);
+  --shadow-far: rgba(0, 0, 0, 0.62);
+  --shadow-near: rgba(0, 0, 0, 0.38);
+  --shadow-soft: 0 4px 22px rgba(0, 0, 0, 0.26);
+  --row-icon-shadow: 0 3px 9px rgba(0, 0, 0, 0.36), 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+  --thumb-shadow: 0 5px 14px rgba(0, 0, 0, 0.34), 0 0 0 0.5px rgba(255, 255, 255, 0.10);
+  --focus-ring: #cfe8ff;
+  --focus-ring-soft: rgba(207, 232, 255, 0.26);
+  --danger: #ff9a9a;
+  --success: #6fe0a8;
+  --warning: #ffcd7a;
+  --scroll-thumb: rgba(255, 255, 255, 0.24);
+  --scroll-thumb-hover: rgba(255, 255, 255, 0.40);
+  --tb-bg: rgba(14, 19, 30, 0.62);
+  --tb-ink: rgba(246, 249, 255, 0.90);
+  --tb-hover: rgba(255, 255, 255, 0.10);
+  --tb-line: rgba(255, 255, 255, 0.10);
+  --tb-active: rgba(255, 255, 255, 0.14);
+  --dt-ink: rgba(255, 255, 255, 0.96);
+  --dt-shadow: 0 1px 5px rgba(0, 0, 0, 0.60), 0 0 14px rgba(0, 0, 0, 0.32);
+}
+
+/* Standalone consumers that do not set data-theme follow the OS scheme */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --ink: #ffffff;
+    --ink-2: #f1f5fb;
+    --ink-3: #e5ecf6;
+    --ink-4: #d5deeb;
+    --ink-placeholder: rgba(241, 245, 251, 0.92);
+    --accent: #cfe8ff;
+    --accent-strong: #eef7ff;
+    --accent-soft: rgba(207, 232, 255, 0.18);
+    --on-accent: #04101f;
+    --hair: rgba(255, 255, 255, 0.11);
+    --hair-2: rgba(255, 255, 255, 0.18);
+    --hair-3: rgba(255, 255, 255, 0.30);
+    --hover: rgba(255, 255, 255, 0.075);
+    --pressed: rgba(255, 255, 255, 0.13);
+    --selected: rgba(255, 255, 255, 0.145);
+    --selected-line: rgba(255, 255, 255, 0.25);
+    --sel-bg: rgba(255, 255, 255, 0.145);
+    --sel-ink: #ffffff;
+    --sel-ink-2: #f1f5fb;
+    --sel-ink-3: #e5ecf6;
+    --chip-bg: rgba(255, 255, 255, 0.085);
+    --chip-bg-active: rgba(255, 255, 255, 0.20);
+    --chip-ink: #e5ecf6;
+    --chip-ink-active: #ffffff;
+    --chip-line: rgba(255, 255, 255, 0.08);
+    --pill-bg: rgba(255, 255, 255, 0.10);
+    --pill-bg-strong: rgba(255, 255, 255, 0.16);
+    --pill-line: rgba(255, 255, 255, 0.10);
+    --recess: rgba(255, 255, 255, 0.085);
+    --recess-2: rgba(255, 255, 255, 0.13);
+    --recess-line: rgba(255, 255, 255, 0.16);
+    --footer-bg: rgba(255, 255, 255, 0.035);
+    --kbd-bg: rgba(255, 255, 255, 0.11);
+    --kbd-ink: #e5ecf6;
+    --kbd-line: rgba(255, 255, 255, 0.14);
+    --menu-bg: rgba(28, 33, 46, 0.92);
+    --menu-ink: #f7f9fd;
+    --toast-bg: rgba(246, 248, 253, 0.95);
+    --toast-ink: #10141d;
+    --scrim: rgba(3, 7, 16, 0.42);
+    --scrim-soft: rgba(3, 7, 16, 0.26);
+    --glass-fallback: rgba(20, 24, 35, 0.84);
+    --glass-edge: rgba(255, 255, 255, 0.22);
+    --shadow-far: rgba(0, 0, 0, 0.62);
+    --shadow-near: rgba(0, 0, 0, 0.38);
+    --shadow-soft: 0 4px 22px rgba(0, 0, 0, 0.26);
+    --row-icon-shadow: 0 3px 9px rgba(0, 0, 0, 0.36), 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+    --thumb-shadow: 0 5px 14px rgba(0, 0, 0, 0.34), 0 0 0 0.5px rgba(255, 255, 255, 0.10);
+    --focus-ring: #cfe8ff;
+    --focus-ring-soft: rgba(207, 232, 255, 0.26);
+    --danger: #ff9a9a;
+    --success: #6fe0a8;
+    --warning: #ffcd7a;
+    --scroll-thumb: rgba(255, 255, 255, 0.24);
+    --scroll-thumb-hover: rgba(255, 255, 255, 0.40);
+    --tb-bg: rgba(14, 19, 30, 0.62);
+    --tb-ink: rgba(246, 249, 255, 0.90);
+    --tb-hover: rgba(255, 255, 255, 0.10);
+    --tb-line: rgba(255, 255, 255, 0.10);
+    --tb-active: rgba(255, 255, 255, 0.14);
+    --dt-ink: rgba(255, 255, 255, 0.96);
+    --dt-shadow: 0 1px 5px rgba(0, 0, 0, 0.60), 0 0 14px rgba(0, 0, 0, 0.32);
+  }
+}
+
+/* High contrast overrides — applied when Windows Contrast themes are on */
+[data-theme="light"].high-contrast,
+[data-theme="light"][data-contrast="high"] {
+  color-scheme: light;
+  --ink: #000000;
+  --ink-2: #101010;
+  --ink-3: #1e1e1e;
+  --ink-4: #2b2b2b;
+  --ink-placeholder: #101010;
+  --accent: #004fc4;
+  --accent-strong: #003d99;
+  --accent-soft: rgba(0, 79, 196, 0.16);
+  --on-accent: #ffffff;
+  --hair: rgba(0, 0, 0, 0.52);
+  --hair-2: rgba(0, 0, 0, 0.70);
+  --hair-3: #000000;
+  --hover: rgba(0, 0, 0, 0.09);
+  --pressed: rgba(0, 0, 0, 0.16);
+  --selected: #0b57d0;
+  --selected-line: #0b57d0;
+  --sel-bg: #0b57d0;
+  --sel-ink: #ffffff;
+  --sel-ink-2: #ffffff;
+  --sel-ink-3: #f0f5ff;
+  --chip-bg: rgba(255, 255, 255, 0.94);
+  --chip-bg-active: #000000;
+  --chip-ink: #000000;
+  --chip-ink-active: #ffffff;
+  --chip-line: #000000;
+  --pill-bg: rgba(255, 255, 255, 0.95);
+  --pill-bg-strong: rgba(255, 255, 255, 0.10);
+  --pill-line: #000000;
+  --kbd-bg: #ffffff;
+  --kbd-ink: #000000;
+  --kbd-line: #000000;
+  --shadow-soft: 0 4px 22px rgba(0, 0, 0, 0.26);
+  --focus-ring: #004fc4;
+  --scroll-thumb: rgba(0, 0, 0, 0.60);
+}
+
+[data-theme="dark"].high-contrast,
+[data-theme="dark"][data-contrast="high"] {
+  color-scheme: dark;
+  --ink: #ffffff;
+  --ink-2: #f2f4f7;
+  --ink-3: #dfe4ec;
+  --ink-4: #c9d0db;
+  --ink-placeholder: rgba(242, 244, 247, 0.94);
+  --accent: #9bd1ff;
+  --accent-strong: #c4e3ff;
+  --accent-soft: rgba(155, 209, 255, 0.20);
+  --on-accent: #04101f;
+  --hair: rgba(255, 255, 255, 0.58);
+  --hair-2: rgba(255, 255, 255, 0.78);
+  --hair-3: #ffffff;
+  --hover: rgba(255, 255, 255, 0.14);
+  --pressed: rgba(255, 255, 255, 0.22);
+  --selected: #9bd1ff;
+  --selected-line: #ffffff;
+  --sel-bg: #9bd1ff;
+  --sel-ink: #04101f;
+  --sel-ink-2: #04101f;
+  --sel-ink-3: #0d2238;
+  --chip-bg: rgba(0, 0, 0, 0.72);
+  --chip-bg-active: #ffffff;
+  --chip-ink: #ffffff;
+  --chip-ink-active: #000000;
+  --chip-line: #ffffff;
+  --pill-bg: rgba(0, 0, 0, 0.68);
+  --pill-bg-strong: rgba(255, 255, 255, 0.20);
+  --pill-line: #ffffff;
+  --kbd-bg: #000000;
+  --kbd-ink: #ffffff;
+  --kbd-line: #ffffff;
+  --shadow-soft: 0 4px 22px rgba(0, 0, 0, 0.26);
+  --focus-ring: #ffffff;
+  --scroll-thumb: rgba(255, 255, 255, 0.70);
+}
+
+/* CSS fallback when WebGL refraction is unavailable */
+[data-material="clear"] { --glass-surface-fallback: rgba(255, 255, 255, 0.42); }
+[data-material="tinted"] { --glass-surface-fallback: rgba(248, 250, 254, 0.80); }
+[data-material="opaque"] { --glass-surface-fallback: rgba(253, 254, 255, 0.96); }
+[data-theme="dark"] [data-material="clear"] { --glass-surface-fallback: rgba(14, 20, 34, 0.68); }
+[data-theme="dark"] [data-material="tinted"] { --glass-surface-fallback: rgba(16, 21, 32, 0.84); }
+[data-theme="dark"] [data-material="opaque"] { --glass-surface-fallback: rgba(28, 31, 38, 0.97); }
+
+/* Note: the intended native glass layer is a reuse/fork of rf-glass (HyperGlass, MIT,
+   © Özer Güzel / gelenmedya; optical model after tomacco/amazing-glass, MIT, © 2026 Ivan Tomac).
+   --glass-surface-fallback is only a graceful fallback for unsupported GPUs. */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0.01ms;
+    --dur-base: 0.01ms;
+    --dur-panel: 0.01ms;
+    --dur-slow: 0.01ms;
+    --dur-glide: 0.01ms;
+    --dur-wallpaper: 0.01ms;
+  }
+}

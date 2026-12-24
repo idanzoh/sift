@@ -1,0 +1,139 @@
+/* ==========================================================================
+   Sift for Windows — shell token bridge
+   Maps the SPOT-2 component contract (--spot-*) onto the HyperGlass tokens.
+
+   Usage in the native shell:
+     1. Load design/tokens.css (or inline the generated variables in
+        src/styles/tokens.css) BEFORE this file.
+     2. Load this file after it. Aliases resolve against the active theme on
+        the element, so data-theme="light|dark", data-material
+        ("clear|tinted|opaque") and data-tone ("auto|theme") on <html>
+        (or any ancestor) drive both palette and glass values automatically.
+     3. The intended glass layer is a reuse/fork of rf-glass (HyperGlass, MIT,
+        © Özer Güzel / gelenmedya; optical model after tomacco/amazing-glass,
+        MIT, © 2026 Ivan Tomac). When the native rf-glass surface is active,
+        set --spot-glass-bg: transparent on the panel root so the composed
+        glass renders the surface; keep the fallback value for Tier 1/no-WebGL.
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --spot-font-ui: var(--font-text);
+  --spot-font-mono: var(--font-mono);
+  --spot-text-search: var(--text-query-size);
+  --spot-text-title: var(--text-result-title-size);
+  --spot-text-body: var(--text-body-size);
+  --spot-text-caption: var(--text-caption-size);
+
+  /* Geometry — shell contract
+     NOTE: panel radius in the glass spec is 32px. The interim Rust shell
+     clips at PANEL_RADIUS = 28px (src-tauri/src/overlay.rs); update it to 32 to
+     match this bridge, or temporarily override --spot-radius-panel: 28px. */
+  --spot-radius-panel: var(--radius-panel);
+  --spot-radius-row: var(--radius-row);
+  --spot-radius-control: 10px;
+  --spot-radius-pill: var(--radius-pill);
+  --spot-space-1: 4px;
+  --spot-space-2: 8px;
+  --spot-space-3: 12px;
+  --spot-space-4: 16px;
+  --spot-space-5: 20px;
+  --spot-space-6: 24px;
+  --spot-search-height: var(--search-row-height);
+  --spot-row-height: 54px;
+
+  /* Glass surface — Tier 1 fallback / pre-shader */
+  --spot-glass-bg: var(--glass-surface-fallback, var(--glass-fallback));
+  --spot-glass-stroke: var(--glass-edge);
+  --spot-glass-inner-highlight: inset 0 1px 0 var(--glass-edge);
+  --spot-glass-shadow: var(--shadow-soft);
+  --spot-glass-blur: 10.351px;
+  --spot-glass-saturate: 2.252;
+
+  /* HyperGlass parameters (native forks read the full numbers from
+     design-tokens.json → material; these scalars mirror the defaults) */
+  --spot-glass-frost: var(--glass-frost-default, 52);
+  --spot-glass-tint: var(--glass-tint-default, 50);
+  --spot-glass-refraction: var(--glass-refraction-default, 67);
+  --spot-glass-saturation: var(--glass-saturation-default, 62);
+  --spot-glass-rim: var(--glass-rim, 0.25);
+  --spot-glass-rim-width: var(--glass-rim-width, 0.3px);
+  --spot-glass-light-angle: var(--glass-light-angle, -135deg);
+  --spot-glass-shade: var(--glass-shade, 0.03);
+  --spot-glass-tone-dark-text-above: var(--glass-tone-dark-text-above, 0.58);
+  --spot-glass-tone-light-text-below: var(--glass-tone-light-text-below, 0.46);
+  --spot-lens-frost: var(--glass-lens-frost, 4);
+  --spot-lens-zoom: var(--glass-lens-zoom, 1.04);
+  --spot-lens-highlight: var(--glass-lens-highlight, 0.6);
+
+  /* Foreground */
+  --spot-text-primary: var(--ink);
+  --spot-text-secondary: var(--ink-2);
+  --spot-text-tertiary: var(--ink-3);
+
+  /* Accents + states */
+  --spot-accent: var(--accent);
+  --spot-accent-soft: var(--accent-soft);
+  --spot-selection-bg: var(--selected);
+  --spot-selection-stroke: var(--selected-line);
+  --spot-row-hover: var(--hover);
+  --spot-divider: var(--hair);
+  --spot-control-bg: var(--pill-bg);
+  --spot-control-border: var(--pill-line);
+  --spot-danger: var(--danger);
+  --spot-warning: var(--warning);
+  --spot-success: var(--success);
+
+  /* Settings window surfaces */
+  --spot-settings-bg: var(--glass-fallback);
+  --spot-settings-panel: var(--recess);
+  --spot-settings-panel-stroke: var(--hair);
+  --spot-settings-sidebar: var(--footer-bg);
+
+  /* Motion */
+  --spot-motion-fast: var(--dur-fast);
+  --spot-motion-standard: var(--dur-base);
+  --spot-ease-out: var(--ease-out);
+}
+
+/* ==========================================================================
+   Integration notes for the SPOT-2 shell
+   - Glass implementation: reuse or fork crates/rf-glass (HyperGlass, MIT,
+     © Özer Güzel / gelenmedya; optical model after tomacco/amazing-glass,
+     MIT, © 2026 Ivan Tomac). It captures live backdrop windows with
+     Windows.Graphics.Capture (Win11 24H2+, borderless) or DXGI Desktop
+     Duplication, builds the mip chain and composes with DirectComposition /
+     D3D11. The browser prototype approximates this optical model in WebGL1.
+   - LookParams: four 0..100 sliders (frost 52, tint 50, refraction 67,
+     saturation 62 defaults). Clear 10/12/92/72, Tinted 52/50/67/62, Opaque
+     90/100/14/48. The app-level surface wash in material.materials is applied
+     after the HyperGlass grade for AA legibility over vivid backdrops.
+   - Selection pill: HyperGlass clear lens (frost 4, depth 0.9, zoom 1.04,
+     highlight 0.6, shadow 0.22 / dy 1.5 / blur 8) driven by four edge springs
+     (omegaLead 22, omegaTrail 15, zeta 0.82, rest 0.25 px / 1 px/s, 120 ms
+     fade/grow from 0.92). Reduced transparency/high contrast disable the lens
+     and use the solid selection bar.
+   - Adaptive tone: backdrop-luma driven (thresholds 0.58 → dark text/light
+     glass, 0.46 → light text/dark glass, hysteresis, 300 ms ease). Default is
+     auto ("Match glass tone to backdrop"); when disabled the shell's
+     data-theme wins. High contrast forces data-theme.
+   - Overlay height cap: the placeholder shell grows between 66 and 520 px.
+     Results + preview needs 698 px (68 search + 46 chips +
+     544 body + 40 footer), and Quick Look needs its own 820 x 642 surface.
+     Raise the logical max height to 698 px (or scale the stage) before the
+     preview pane is wired in.
+   - Outer shadow: HyperGlass Shadow::SOFT is 0 4px 22px rgba(0,0,0,.26)
+     (reach 26 px). Reserve a ~28 px transparent margin around the composed
+     surface or let DWM draw the shadow if the window region clips it;
+     --spot-glass-shadow is ready.
+   - Summon timing: first usable frame + focus should land within 140 ms (shell
+     contract). The prototype's 460 ms spring is the visual settle only; use
+     140-160 ms ease-out for native opacity/scale if frame pacing requires.
+   - Theme attributes: set data-theme="light|dark", data-material
+     ("clear|tinted|opaque"), data-tone ("auto|theme") and class
+     "high-contrast" / data-contrast="high" on <html> from Rust when the OS
+     theme, transparency, or Contrast theme changes. When adaptive tone is
+     auto, Rust should update data-theme from the backdrop luma (or render the
+     light/dark tokens from the same luma). tokens.css follows
+     prefers-color-scheme until attributes are set.
+   ========================================================================== */

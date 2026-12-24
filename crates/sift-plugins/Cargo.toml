@@ -1,0 +1,19 @@
+[package]
+name = "sift-plugins"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Out-of-process provider plugin host for Sift for Windows (discovery, NDJSON JSON-RPC transport, lifecycle, timeouts, restart)."
+
+[dependencies]
+sift-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+log.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile = "3"

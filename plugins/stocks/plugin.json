@@ -1,0 +1,13 @@
+{
+  "manifestVersion": 1,
+  "id": "stocks",
+  "name": "Stocks",
+  "version": "0.1.0",
+  "description": "Live stock quotes, watchlist and portfolio positions for $TICKER queries",
+  "author": "Sift",
+  "entry": "sift-plugin-stocks.exe",
+  "args": [],
+  "categories": ["stock"],
+  "permissions": ["network"],
+  "timeoutMs": 1500
+}

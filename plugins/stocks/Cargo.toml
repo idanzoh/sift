@@ -1,0 +1,27 @@
+[package]
+name = "sift-plugin-stocks"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.92"
+license = "MIT"
+authors = ["Sift contributors"]
+repository = "https://github.com/idanzoh/sift"
+description = "Sift plugin that answers $TICKER queries with live stock quotes"
+
+# Standalone package: not a member of the app workspace so it builds and ships on its own.
+[workspace]
+
+[[bin]]
+name = "sift-plugin-stocks"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = { version = "2.12", default-features = false, features = ["tls", "gzip"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

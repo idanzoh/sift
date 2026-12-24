@@ -1,0 +1,29 @@
+[package]
+name = "sift-app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Sift for Windows desktop shell (Tauri 2)."
+
+[lib]
+name = "sift_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-single-instance = "2"
+serde.workspace = true
+serde_json.workspace = true
+log.workspace = true
+thiserror.workspace = true
+sift-core.workspace = true
+sift-providers.workspace = true
+sift-platform.workspace = true
+sift-plugins.workspace = true
+rf-glass = { path = "../crates/rf-glass" }

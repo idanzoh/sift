@@ -1,0 +1,392 @@
+{
+  "name": "Sift for Windows icon set",
+  "version": "0.1.0",
+  "updated": "2026-12-22",
+  "origin": "Original artwork created for this project; no Apple SF Symbols, macOS artwork or third-party icon fonts.",
+  "glyphSpec": {
+    "gridPx": 24,
+    "strokePx": 1.8,
+    "linecap": "round",
+    "linejoin": "round",
+    "color": "currentColor"
+  },
+  "icons": [
+    {
+      "file": "mode-apps.svg",
+      "name": "apps",
+      "category": "mode",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Mode dock \u2014 Applications"
+    },
+    {
+      "file": "mode-files.svg",
+      "name": "files",
+      "category": "mode",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Mode dock \u2014 Files"
+    },
+    {
+      "file": "mode-actions.svg",
+      "name": "actions",
+      "category": "mode",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Mode dock \u2014 Actions"
+    },
+    {
+      "file": "mode-clipboard.svg",
+      "name": "clipboard",
+      "category": "mode",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Mode dock \u2014 Clipboard"
+    },
+    {
+      "file": "glyph-search.svg",
+      "name": "search",
+      "category": "glyph",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Search field and empty state"
+    },
+    {
+      "file": "glyph-preview.svg",
+      "name": "preview",
+      "category": "glyph",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Preview pane toggle"
+    },
+    {
+      "file": "glyph-quicklook.svg",
+      "name": "quicklook",
+      "category": "glyph",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Quick Look actions and hints"
+    },
+    {
+      "file": "glyph-sparkle.svg",
+      "name": "sparkle",
+      "category": "glyph",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Suggestions, actions and AI-free smart grouping"
+    },
+    {
+      "file": "glyph-globe.svg",
+      "name": "globe",
+      "category": "glyph",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Web search rows"
+    },
+    {
+      "file": "glyph-wiki.svg",
+      "name": "wiki",
+      "category": "glyph",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Wikipedia rows"
+    },
+    {
+      "file": "glyph-mail.svg",
+      "name": "mail",
+      "category": "glyph",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Mail results and Send Email action"
+    },
+    {
+      "file": "glyph-calendar.svg",
+      "name": "calendar",
+      "category": "glyph",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Calendar results and Create Event action"
+    },
+    {
+      "file": "glyph-clock.svg",
+      "name": "clock",
+      "category": "glyph",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Timers and recents"
+    },
+    {
+      "file": "glyph-note.svg",
+      "name": "note",
+      "category": "glyph",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Create Note action"
+    },
+    {
+      "file": "glyph-contact.svg",
+      "name": "contact",
+      "category": "glyph",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Contacts"
+    },
+    {
+      "file": "glyph-doc.svg",
+      "name": "doc",
+      "category": "glyph",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Documents and PDF results"
+    },
+    {
+      "file": "glyph-image.svg",
+      "name": "image",
+      "category": "glyph",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Images and screenshots"
+    },
+    {
+      "file": "glyph-folder.svg",
+      "name": "folder",
+      "category": "glyph",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Folders and Files mode"
+    },
+    {
+      "file": "glyph-command.svg",
+      "name": "command",
+      "category": "glyph",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Quick Keys and keyboard shortcuts"
+    },
+    {
+      "file": "glyph-shield.svg",
+      "name": "shield",
+      "category": "glyph",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Privacy and indexing"
+    },
+    {
+      "file": "glyph-keyboard.svg",
+      "name": "keyboard",
+      "category": "glyph",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Keyboard settings"
+    },
+    {
+      "file": "glyph-trash.svg",
+      "name": "trash",
+      "category": "glyph",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Clipboard clear and delete"
+    },
+    {
+      "file": "glyph-copy.svg",
+      "name": "copy",
+      "category": "glyph",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Copy actions"
+    },
+    {
+      "file": "glyph-check.svg",
+      "name": "check",
+      "category": "glyph",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Confirmed state and contrast checks"
+    },
+    {
+      "file": "glyph-close.svg",
+      "name": "close",
+      "category": "glyph",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Close buttons"
+    },
+    {
+      "file": "glyph-more.svg",
+      "name": "more",
+      "category": "glyph",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "More options button"
+    },
+    {
+      "file": "glyph-chevron-left.svg",
+      "name": "chevronLeft",
+      "category": "glyph",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Quick Look previous item"
+    },
+    {
+      "file": "glyph-chevron-right.svg",
+      "name": "chevronRight",
+      "category": "glyph",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Quick Look next item"
+    },
+    {
+      "file": "glyph-chevron-down.svg",
+      "name": "chevronDown",
+      "category": "glyph",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Show more / expand"
+    },
+    {
+      "file": "glyph-arrow-right.svg",
+      "name": "arrowRight",
+      "category": "glyph",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Preview and navigation arrows"
+    },
+    {
+      "file": "glyph-lock.svg",
+      "name": "lock",
+      "category": "glyph",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "On-device / privacy status"
+    },
+    {
+      "file": "glyph-settings.svg",
+      "name": "gear",
+      "category": "glyph",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Settings"
+    },
+    {
+      "file": "glyph-dictionary.svg",
+      "name": "dictionary",
+      "category": "glyph",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Dictionary definitions"
+    },
+    {
+      "file": "glyph-warning.svg",
+      "name": "warning",
+      "category": "glyph",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Warnings and empty states"
+    },
+    {
+      "file": "glyph-info.svg",
+      "name": "info",
+      "category": "glyph",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Information"
+    },
+    {
+      "file": "glyph-send.svg",
+      "name": "send",
+      "category": "glyph",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Send and share"
+    },
+    {
+      "file": "glyph-edit.svg",
+      "name": "edit",
+      "category": "glyph",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Edit tokens and composer fields"
+    },
+    {
+      "file": "glyph-eye.svg",
+      "name": "eye",
+      "category": "glyph",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Appearance and accessibility"
+    },
+    {
+      "file": "glyph-star.svg",
+      "name": "star",
+      "category": "glyph",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Favorites"
+    },
+    {
+      "file": "glyph-timer.svg",
+      "name": "timer",
+      "category": "glyph",
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.8,
+      "stroke": "currentColor",
+      "usage": "Start Timer action"
+    },
+    {
+      "file": "sift-app.svg",
+      "name": "sift-app",
+      "category": "brand",
+      "viewBox": "0 0 256 256",
+      "strokeWidth": null,
+      "usage": "Application tile on the desktop and taskbar; uses the glass lens + search mark"
+    },
+    {
+      "file": "sift-tray.svg",
+      "name": "sift-tray",
+      "category": "brand",
+      "viewBox": "0 0 32 32",
+      "strokeWidth": 2.6,
+      "stroke": "currentColor",
+      "usage": "Monochrome system tray glyph; inherits currentColor for light/dark taskbar"
+    }
+  ]
+}

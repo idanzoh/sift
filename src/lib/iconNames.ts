@@ -1,0 +1,2 @@
+export type IconName =
+"actions" | "apps" | "arrowRight" | "calendar" | "check" | "chevronDown" | "chevronLeft" | "chevronRight" | "clipboard" | "clock" | "close" | "command" | "contact" | "copy" | "dictionary" | "doc" | "edit" | "eye" | "files" | "folder" | "gear" | "globe" | "image" | "info" | "keyboard" | "lock" | "mail" | "more" | "note" | "preview" | "quicklook" | "search" | "send" | "shield" | "sparkle" | "sift-app" | "sift-tray" | "star" | "timer" | "trash" | "warning" | "wiki";

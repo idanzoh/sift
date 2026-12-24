@@ -1,0 +1,13 @@
+{
+  "manifestVersion": 1,
+  "id": "hello",
+  "name": "Hello",
+  "version": "0.1.0",
+  "description": "A minimal example plugin that greets you — demonstrates query, inline preview and a Custom action.",
+  "author": "Sift",
+  "entry": "sift-plugin-hello.exe",
+  "args": [],
+  "categories": ["other"],
+  "permissions": [],
+  "timeoutMs": 1500
+}

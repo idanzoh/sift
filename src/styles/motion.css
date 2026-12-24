@@ -1,0 +1,223 @@
+/* Motion system — Apple-inspired, aligned with design/spec.md §8 and HyperGlass
+   (omegaLead 22 / omegaTrail 15 / zeta 0.82). All animations move transform/opacity
+   (or geometry for the native-synced panel morph) and are disabled under reduced motion. */
+
+:root,
+.spot-root {
+  --dur-instant: 90ms;
+  --dur-fast: 160ms;
+  --dur-base: 240ms;
+  --dur-panel: 320ms;
+  --dur-slow: 460ms;
+  --dur-glide: 190ms;
+  --dur-dismiss: 120ms;
+  --dur-lens: 120ms;
+  --dur-ql: 360ms;
+  --dur-ql-out: 200ms;
+  --dur-stagger-row: 22ms;
+  --dur-stagger-tile: 28ms;
+  --ease-out: cubic-bezier(0.22, 0.90, 0.28, 1);
+  --ease-in: cubic-bezier(0.40, 0, 0.90, 0.30);
+  --ease-spring: cubic-bezier(0.20, 0.90, 0.25, 1.06);
+  --ease-spring-soft: cubic-bezier(0.24, 0.86, 0.26, 1.02);
+  --ease-glide: cubic-bezier(0.20, 0.85, 0.25, 1);
+  --spring-omega-lead: 22;
+  --spring-omega-trail: 15;
+  --spring-zeta: 0.82;
+  --motion-stagger-max: 9;
+}
+
+/* --------------------------------------------------------------------------
+   Keyframes
+   -------------------------------------------------------------------------- */
+@keyframes rowRise {
+  0% { opacity: 0; transform: translateY(7px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes cellRise {
+  0% { opacity: 0; transform: translateY(8px) scale(0.985); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes pvSwap {
+  0% { opacity: 0; transform: translateY(5px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes previewOut {
+  0% { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0; transform: translateX(26px); }
+}
+@keyframes qlSwap {
+  0% { opacity: 0; transform: scale(0.992); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes sheetIn {
+  0% { opacity: 0; transform: translateY(12px) scale(0.955); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes menuPop {
+  0% { opacity: 0; transform: translateY(-7px) scale(0.94); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes emptyRise {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes hintIn {
+  0% { opacity: 0; transform: translateX(-5px) scale(0.96); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes clearIn {
+  0% { opacity: 0; transform: scale(0.7); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes shimmerSweep {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(220%); }
+}
+@keyframes stTabIn {
+  0% { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes toastIn {
+  0% { opacity: 0; transform: translate(-50%, 12px) scale(0.96); }
+  100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+@keyframes keyPop {
+  0% { transform: scale(0.82); }
+  100% { transform: scale(1); }
+}
+@keyframes pulseDot {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* --------------------------------------------------------------------------
+   Staggered result / tile reveal (translateY + fade; capped stagger)
+   -------------------------------------------------------------------------- */
+.result-row,
+.action-row,
+.clipboard-row,
+.home-tile,
+.app-cell,
+.file-cell {
+  animation: rowRise var(--dur-base) var(--ease-out) both;
+  animation-delay: calc(min(var(--i, 0), 9) * var(--dur-stagger-row));
+}
+.home-tile,
+.app-cell,
+.file-cell {
+  animation-name: cellRise;
+  animation-delay: calc(min(var(--i, 0), 9) * var(--dur-stagger-tile));
+}
+.empty-state > * {
+  animation: emptyRise 300ms var(--ease-out) both;
+}
+.empty-state > *:nth-child(1) { animation-delay: 20ms; }
+.empty-state > *:nth-child(2) { animation-delay: 60ms; }
+.empty-state > *:nth-child(3) { animation-delay: 100ms; }
+.empty-state > *:nth-child(4) { animation-delay: 140ms; }
+
+/* Skeleton shimmer (compositor-only sweep over static blocks) */
+.skeleton-list .sk-group-label,
+.skeleton-list .sk-icon,
+.skeleton-list .sk-line {
+  position: relative;
+  overflow: hidden;
+  animation: none;
+  background: var(--pill-bg);
+  box-shadow: inset 0 0 0 0.5px var(--hair);
+}
+.skeleton-list .sk-icon {
+  background: linear-gradient(150deg, var(--pill-bg-strong), var(--pill-bg));
+}
+.skeleton-list .sk-group-label::after,
+.skeleton-list .sk-icon::after,
+.skeleton-list .sk-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 18%, rgba(255, 255, 255, 0.22) 46%, transparent 72%);
+  transform: translateX(-110%);
+  animation: shimmerSweep 1.45s var(--ease-out) infinite;
+}
+.skeleton-list .sk-row:nth-child(2n) .sk-icon::after,
+.skeleton-list .sk-row:nth-child(2n) .sk-line::after { animation-delay: 140ms; }
+.skeleton-list .sk-row:nth-child(3n) .sk-line.sk-sub::after { animation-delay: 260ms; }
+
+/* Preview content crossfade + closing pane */
+.pv-body { animation: pvSwap var(--dur-base) var(--ease-out) both; }
+.preview-closing {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--preview-width);
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+.preview-closing .preview-pane {
+  animation: previewOut var(--dur-ql-out) var(--ease-in) both;
+  border-left-color: var(--hair);
+}
+/* The snapshot pane is a copy of the closing pane: suppress its inner entrance
+   animations so the snapshot only slides/fades out instead of fading in while leaving. */
+.preview-closing .pv-body,
+.preview-closing .pv-hero,
+.preview-closing .clip-preview-hero,
+.preview-closing .clip-preview-img,
+.preview-closing .pv-extra-inner {
+  animation: none !important;
+}
+.panel-body.is-closing .results-col { padding-right: 0; }
+
+/* Quick Look swap */
+.ql-content { animation: qlSwap var(--dur-base) var(--ease-out) both; }
+
+/* Quick Keys / modal sheet entrance */
+.quickkeys-shell { animation: sheetIn var(--dur-panel) var(--ease-spring) both; }
+
+/* Menu popover */
+.menu { animation: menuPop 200ms var(--ease-spring-soft) both; transform-origin: top right; }
+
+/* Search clear button */
+.search-clear { animation: clearIn 160ms var(--ease-spring) both; }
+
+/* Toast */
+.toast { transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-panel) var(--ease-spring); }
+
+/* Settings tab crossfade */
+.st-tab { animation: stTabIn var(--dur-base) var(--ease-out) both; }
+
+/* --------------------------------------------------------------------------
+   Reduced motion — crossfades only, no springs / stagger / transforms.
+   Honours both the OS setting and the app's Reduce motion preference.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  .spot-root {
+    --dur-fast: 0.01ms;
+    --dur-base: 0.01ms;
+    --dur-panel: 0.01ms;
+    --dur-slow: 0.01ms;
+    --dur-glide: 0.01ms;
+    --dur-dismiss: 0.01ms;
+    --dur-ql: 0.01ms;
+    --dur-ql-out: 0.01ms;
+    --dur-stagger-row: 0ms;
+    --dur-stagger-tile: 0ms;
+  }
+  .spot-root *,
+  .spot-root *::before,
+  .spot-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .spot-root .selection-glide { transition: none !important; }
+  .skeleton-list .sk-group-label::after,
+  .skeleton-list .sk-icon::after,
+  .skeleton-list .sk-line::after { animation: none !important; transform: none; opacity: 0.35; }
+}

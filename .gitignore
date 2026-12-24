@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Rust / Tauri build output
+target/
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# Frontend build output
+dist/
+.vite/
+
+# Local environment / secrets
+.env
+.env.*
+*.local
+.capy-managed.json
+
+# Editors / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.log

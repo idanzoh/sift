@@ -1,0 +1,206 @@
+/* Live-state icon annotations (`ResultItem.iconState` / `SpotItem.iconState`).
+   A state tints the icon tile with a semantic tone and adds a corner badge carrying a non-color
+   cue (arrow for direction, clock for stale, warning mark). Tokens mirror the StockCard delta
+   palette so up/down/flat read the same in rows, the 52px list grid and the 86px preview tile. */
+
+:root,
+[data-theme="light"],
+.spot-root[data-theme="light"] {
+  --state-positive: #0b7d48;
+  --state-negative: #c52a25;
+  --state-neutral: #51607a;
+  --state-warning: #a86400;
+  --state-stale: #8a6a1f;
+  --state-positive-tint: rgba(11, 125, 72, 0.16);
+  --state-negative-tint: rgba(197, 42, 37, 0.15);
+  --state-neutral-tint: rgba(81, 96, 122, 0.16);
+  --state-warning-tint: rgba(196, 126, 12, 0.2);
+  --state-stale-tint: rgba(160, 128, 40, 0.2);
+  --state-positive-glow: rgba(16, 154, 91, 0.3);
+  --state-negative-glow: rgba(217, 59, 52, 0.28);
+  --state-neutral-glow: rgba(100, 116, 139, 0.22);
+  --state-warning-glow: rgba(218, 152, 34, 0.3);
+  --state-stale-glow: rgba(190, 152, 62, 0.28);
+  --state-badge-positive-bg: #0b7d48;
+  --state-badge-positive-ink: #ffffff;
+  --state-badge-negative-bg: #c52a25;
+  --state-badge-negative-ink: #ffffff;
+  --state-badge-neutral-bg: #51607a;
+  --state-badge-neutral-ink: #ffffff;
+  --state-badge-warning-bg: #b26a00;
+  --state-badge-warning-ink: #ffffff;
+  --state-badge-stale-bg: #8a6a1f;
+  --state-badge-stale-ink: #ffffff;
+  --state-badge-ring: rgba(255, 255, 255, 0.92);
+  --state-tile-positive-bg: linear-gradient(155deg, #2e7458 0%, #14392c 60%, #081710 100%);
+  --state-tile-positive-ink: #93f4c2;
+  --state-tile-negative-bg: linear-gradient(155deg, #7c3a43 0%, #3d1820 60%, #180a0e 100%);
+  --state-tile-negative-ink: #ffb4ac;
+  --state-tile-neutral-bg: linear-gradient(155deg, #3a4a63 0%, #1a2333 60%, #0c1119 100%);
+  --state-tile-neutral-ink: #c9d6e8;
+  --state-tile-warning-bg: linear-gradient(155deg, #7d5a20 0%, #3b2a0c 60%, #1a1204 100%);
+  --state-tile-warning-ink: #ffd486;
+  --state-tile-stale-bg: linear-gradient(155deg, #6b5726 0%, #332a12 60%, #171206 100%);
+  --state-tile-stale-ink: #f0d48a;
+}
+
+[data-theme="dark"],
+.spot-root[data-theme="dark"] {
+  --state-positive: #52e59d;
+  --state-negative: #ff746c;
+  --state-neutral: #c8d3e2;
+  --state-warning: #ffc46b;
+  --state-stale: #e8c877;
+  --state-positive-tint: rgba(82, 229, 157, 0.18);
+  --state-negative-tint: rgba(255, 116, 108, 0.18);
+  --state-neutral-tint: rgba(200, 211, 226, 0.15);
+  --state-warning-tint: rgba(255, 196, 107, 0.2);
+  --state-stale-tint: rgba(232, 200, 119, 0.2);
+  --state-positive-glow: rgba(82, 229, 157, 0.32);
+  --state-negative-glow: rgba(255, 116, 108, 0.3);
+  --state-neutral-glow: rgba(200, 211, 226, 0.22);
+  --state-warning-glow: rgba(255, 196, 107, 0.3);
+  --state-stale-glow: rgba(232, 200, 119, 0.28);
+  --state-badge-positive-bg: #35c886;
+  --state-badge-positive-ink: #042416;
+  --state-badge-negative-bg: #ff8078;
+  --state-badge-negative-ink: #2a0705;
+  --state-badge-neutral-bg: #c8d3e2;
+  --state-badge-neutral-ink: #131b28;
+  --state-badge-warning-bg: #ffc46b;
+  --state-badge-warning-ink: #2a1c05;
+  --state-badge-stale-bg: #e8c877;
+  --state-badge-stale-ink: #2a1f07;
+  --state-badge-ring: rgba(16, 22, 32, 0.88);
+}
+
+.icon-state {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  line-height: 0;
+  border-radius: 11px;
+  transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+  --state-color: var(--state-neutral);
+  --state-tint: var(--state-neutral-tint);
+  --state-badge-bg: var(--state-badge-neutral-bg);
+  --state-badge-ink: var(--state-badge-neutral-ink);
+}
+
+.icon-state.tone-positive {
+  --state-color: var(--state-positive);
+  --state-tint: var(--state-positive-tint);
+  --state-badge-bg: var(--state-badge-positive-bg);
+  --state-badge-ink: var(--state-badge-positive-ink);
+}
+.icon-state.tone-negative {
+  --state-color: var(--state-negative);
+  --state-tint: var(--state-negative-tint);
+  --state-badge-bg: var(--state-badge-negative-bg);
+  --state-badge-ink: var(--state-badge-negative-ink);
+}
+.icon-state.tone-neutral {
+  --state-color: var(--state-neutral);
+  --state-tint: var(--state-neutral-tint);
+  --state-badge-bg: var(--state-badge-neutral-bg);
+  --state-badge-ink: var(--state-badge-neutral-ink);
+}
+.icon-state.tone-warning {
+  --state-color: var(--state-warning);
+  --state-tint: var(--state-warning-tint);
+  --state-badge-bg: var(--state-badge-warning-bg);
+  --state-badge-ink: var(--state-badge-warning-ink);
+}
+.icon-state.tone-stale {
+  --state-color: var(--state-stale);
+  --state-tint: var(--state-stale-tint);
+  --state-badge-bg: var(--state-badge-stale-bg);
+  --state-badge-ink: var(--state-badge-stale-ink);
+}
+
+/* Generic results (settings, plugin rows, files, apps, …): semantic ring + soft tint over the
+   existing tile, leaving the underlying artwork intact. */
+.icon-state-tint {
+  position: absolute;
+  inset: 0;
+  border-radius: 24%;
+  pointer-events: none;
+  background: var(--state-tint);
+  box-shadow: inset 0 0 0 1.5px var(--state-color);
+  transition: background-color 180ms ease, box-shadow 180ms ease;
+  z-index: 1;
+}
+.spot-root.high-contrast .icon-state-tint {
+  box-shadow: inset 0 0 0 2px var(--state-color);
+}
+
+/* Stock tiles: dedicated positive / negative / flat / stale / warning variants. */
+.icon-state.is-stock .stock-badge-tile {
+  transition: background 220ms ease, color 220ms ease, box-shadow 220ms ease;
+}
+.icon-state.is-stock.tone-positive .stock-badge-tile {
+  background: var(--state-tile-positive-bg);
+  color: var(--state-tile-positive-ink);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.24), 0 0 11px var(--state-positive-glow), var(--row-icon-shadow);
+}
+.icon-state.is-stock.tone-negative .stock-badge-tile {
+  background: var(--state-tile-negative-bg);
+  color: var(--state-tile-negative-ink);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.22), 0 0 11px var(--state-negative-glow), var(--row-icon-shadow);
+}
+.icon-state.is-stock.tone-neutral .stock-badge-tile {
+  background: var(--state-tile-neutral-bg);
+  color: var(--state-tile-neutral-ink);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.2), 0 0 9px var(--state-neutral-glow), var(--row-icon-shadow);
+}
+.icon-state.is-stock.tone-warning .stock-badge-tile {
+  background: var(--state-tile-warning-bg);
+  color: var(--state-tile-warning-ink);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.22), 0 0 11px var(--state-warning-glow), var(--row-icon-shadow);
+}
+.icon-state.is-stock.tone-stale .stock-badge-tile {
+  background: var(--state-tile-stale-bg);
+  color: var(--state-tile-stale-ink);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.18), 0 0 9px var(--state-stale-glow), var(--row-icon-shadow);
+}
+.icon-state.is-stock .stock-badge-tile .glyph {
+  transition: color 220ms ease, opacity 220ms ease;
+}
+.icon-state.is-stock.tone-stale .stock-badge-tile .glyph {
+  opacity: 0.88;
+}
+
+/* Corner state badge — always present on stateful icons so state is never color-only. */
+.icon-state-badge {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: var(--state-badge, 14px);
+  height: var(--state-badge, 14px);
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--state-badge-bg);
+  color: var(--state-badge-ink);
+  box-shadow: 0 0 0 2px var(--state-badge-ring), 0 1px 3px rgba(8, 16, 34, 0.28);
+  z-index: 2;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+.icon-state-badge .glyph {
+  display: block;
+  width: 62%;
+  height: 62%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-state,
+  .icon-state-tint,
+  .icon-state-badge,
+  .icon-state.is-stock .stock-badge-tile,
+  .icon-state.is-stock .stock-badge-tile .glyph {
+    transition: none;
+  }
+}

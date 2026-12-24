@@ -1,0 +1,404 @@
+/* Search engine providers — monogram tiles, the engine preview card and the
+   Settings → Search engines tab. Works on light, dark and high-contrast HyperGlass themes. */
+
+:root,
+[data-theme="light"],
+.spot-root[data-theme="light"] {
+  --engine-card-bg: rgba(255, 255, 255, 0.5);
+  --engine-card-edge: rgba(255, 255, 255, 0.72);
+  --engine-card-shadow: 0 18px 40px -22px rgba(8, 16, 34, 0.42);
+  --engine-hero-top: rgba(255, 255, 255, 0.4);
+  --engine-hero-bottom: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="dark"],
+.spot-root[data-theme="dark"] {
+  --engine-card-bg: rgba(255, 255, 255, 0.07);
+  --engine-card-edge: rgba(255, 255, 255, 0.12);
+  --engine-card-shadow: 0 22px 46px -22px rgba(0, 0, 0, 0.66);
+  --engine-hero-top: rgba(255, 255, 255, 0.06);
+  --engine-hero-bottom: rgba(255, 255, 255, 0.015);
+}
+
+/* --- Monogram tile ---------------------------------------------------------------------- */
+
+.engine-tile {
+  --engine-tile: #5b8def;
+  --engine-tile-size: 40px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--engine-tile-size);
+  height: var(--engine-tile-size);
+  flex: none;
+  border-radius: 26%;
+  background:
+    radial-gradient(120% 120% at 22% 10%, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.08) 42%, transparent 72%),
+    linear-gradient(
+      152deg,
+      color-mix(in srgb, var(--engine-tile) 80%, #ffffff 20%) 0%,
+      var(--engine-tile) 55%,
+      color-mix(in srgb, var(--engine-tile) 78%, #000000 22%) 100%
+    );
+  box-shadow:
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.36),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+    0 4px 10px -4px color-mix(in srgb, var(--engine-tile) 52%, rgba(0, 0, 0, 0.22));
+  color: #fff;
+  overflow: hidden;
+}
+
+.engine-tile-mono {
+  font-family: var(--font-display);
+  font-size: calc(var(--engine-tile-size) * 0.44);
+  font-weight: 720;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  transform: translateY(-0.02em);
+}
+
+.badge .engine-tile {
+  width: 100%;
+  height: 100%;
+  border-radius: 11px;
+}
+
+/* --- Engine preview card ----------------------------------------------------------------- */
+
+.preview-pane.preview-engine .pv-topline { padding: 14px 18px 0; }
+.pv-engine-body { display: flex; flex-direction: column; }
+
+.engine-card {
+  --engine-tile: #5b8def;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 12px;
+  border-radius: 22px;
+  background: var(--engine-card-bg);
+  box-shadow: inset 0 0 0 0.5px var(--engine-card-edge), inset 0 1px 0 rgba(255, 255, 255, 0.28), var(--engine-card-shadow);
+}
+
+.engine-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 14px;
+  border-radius: 16px;
+  background:
+    radial-gradient(110% 130% at 100% 0%, color-mix(in srgb, var(--engine-tile) 26%, transparent) 0%, transparent 62%),
+    linear-gradient(180deg, var(--engine-hero-top), var(--engine-hero-bottom));
+  box-shadow: inset 0 0 0 0.5px var(--engine-card-edge);
+  overflow: hidden;
+}
+
+.engine-hero-orb {
+  position: absolute;
+  right: -36px;
+  top: -44px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--engine-tile) 40%, transparent) 0%, transparent 68%);
+  pointer-events: none;
+}
+
+.engine-hero-tile {
+  position: relative;
+  flex: none;
+  filter: drop-shadow(0 10px 18px color-mix(in srgb, var(--engine-tile) 40%, transparent));
+}
+
+.engine-hero-meta { position: relative; flex: 1; min-width: 0; }
+.engine-hero-kicker {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.engine-hero-name {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 680;
+  letter-spacing: -0.028em;
+  line-height: 1.12;
+  color: var(--ink);
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.engine-hero-keys { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.engine-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 8px 0 4px;
+  border-radius: 8px;
+  background: var(--pill-bg);
+  box-shadow: inset 0 0 0 0.5px var(--hair);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.engine-key kbd { height: 18px; min-width: 18px; padding: 0 5px; border-radius: 5px; font-size: 10px; }
+
+.engine-sec-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  opacity: 0.88;
+  margin-bottom: 4px;
+}
+
+.engine-query {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--recess);
+  box-shadow: inset 0 0 0 0.5px var(--hair);
+}
+.engine-query-text {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.018em;
+  line-height: 1.25;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.engine-query-url {
+  margin-top: 5px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.45;
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+
+.engine-actions { display: flex; flex-direction: column; gap: 7px; }
+.engine-actions .btn { min-width: 0; }
+.engine-open {
+  width: 100%;
+  height: 36px;
+  border-radius: 11px;
+  font-size: 12.5px;
+  font-weight: 650;
+  box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--accent) 55%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.engine-actions-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.engine-copy {
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 0.5px var(--hair);
+}
+.engine-open span,
+.engine-copy span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.engine-switches {
+  padding: 10px 11px 11px;
+  border-radius: 14px;
+  background: var(--recess);
+  box-shadow: inset 0 0 0 0.5px var(--hair);
+}
+.engine-switch-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+.engine-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 9px 0 6px;
+  border-radius: 10px;
+  background: var(--pill-bg);
+  box-shadow: inset 0 0 0 0.5px var(--hair);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: left;
+  transition: background 150ms ease, transform 150ms ease;
+}
+.engine-switch:hover { background: var(--recess-2); transform: translateY(-1px); }
+.engine-switch-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.engine-hint {
+  padding: 12px 13px;
+  border-radius: 14px;
+  background: var(--recess);
+  box-shadow: inset 0 0 0 0.5px var(--hair);
+}
+.engine-hint-text { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--ink-2); }
+.engine-hint-text kbd { height: 20px; min-width: 20px; padding: 0 6px; font-size: 11px; border-radius: 6px; }
+.engine-hint-example { font-weight: 600; color: var(--ink); }
+
+.engine-notice {
+  margin: 0;
+  text-align: center;
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: 0.005em;
+  color: var(--ink-3);
+  opacity: 0.78;
+}
+
+/* --- Settings → Search engines tab ------------------------------------------------------- */
+
+.st-engine-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 2px;
+  border-top: 1px solid var(--hair);
+}
+.st-engine-row:first-of-type { border-top: 0; }
+.st-engine-row.is-off .st-engine-body { opacity: 0.52; }
+.st-engine-body { flex: 1; min-width: 0; }
+.st-engine-line { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.st-engine-name { font-size: 13px; font-weight: 620; color: var(--ink); letter-spacing: -0.004em; }
+.st-engine-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--pill-bg);
+  box-shadow: inset 0 0 0 0.5px var(--hair);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.st-engine-tag.is-default {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--accent) 36%, transparent);
+}
+.st-engine-tag.is-custom {
+  background: color-mix(in srgb, var(--success) 14%, transparent);
+  color: var(--ink);
+}
+.st-engine-tag.is-plugin {
+  background: color-mix(in srgb, var(--warning) 16%, transparent);
+  color: var(--ink);
+}
+.st-engine-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--ink-3);
+  line-height: 1.45;
+}
+.st-engine-meta kbd { height: 18px; min-width: 18px; padding: 0 5px; border-radius: 5px; font-size: 10px; }
+.st-engine-keys { display: inline-flex; align-items: center; gap: 4px; }
+.st-engine-sep { opacity: 0.45; }
+.st-engine-desc { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.st-engine-controls { display: flex; align-items: center; gap: 5px; flex: none; }
+.st-engine-order-btns { display: inline-flex; gap: 3px; margin-right: 2px; }
+.st-icon-btn {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  background: var(--pill-bg);
+  box-shadow: inset 0 0 0 0.5px var(--hair);
+  color: var(--ink-2);
+  transition: background 150ms ease, color 150ms ease;
+}
+.st-icon-btn:hover:not(:disabled) { background: var(--recess-2); color: var(--ink); }
+.st-icon-btn:disabled { opacity: 0.32; cursor: default; }
+.st-icon-btn .glyph { width: 13px; height: 13px; }
+.st-icon-btn.is-danger:hover:not(:disabled) { background: color-mix(in srgb, var(--danger) 16%, transparent); color: var(--danger); }
+
+.st-engine-form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 10px 2px 12px;
+  border-top: 1px solid var(--hair);
+}
+.st-engine-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 12px; }
+.st-engine-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.st-engine-field.is-wide { grid-column: 1 / -1; }
+.st-engine-field > span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.st-engine-field input[type="text"] {
+  width: 100%;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 8px;
+  background: var(--recess);
+  box-shadow: inset 0 0 0 0.5px var(--hair);
+  font-size: 12px;
+  color: var(--ink);
+  user-select: text;
+}
+.st-engine-field input[type="text"]::placeholder { color: var(--ink-3); opacity: 0.7; }
+.st-engine-field input[type="text"]:focus {
+  outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: 0;
+}
+.st-engine-color-row { display: flex; align-items: center; gap: 8px; }
+.st-engine-color-row input[type="color"] {
+  width: 34px;
+  height: 30px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--recess);
+  box-shadow: inset 0 0 0 0.5px var(--hair);
+  cursor: pointer;
+}
+.st-engine-color-row input[type="text"] { width: 104px; }
+.st-engine-form-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.st-engine-error {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--danger);
+  line-height: 1.4;
+}
+.st-engine-error .glyph { width: 13px; height: 13px; flex: none; margin-top: 1px; }
+.st-engine-note { padding: 4px 2px 10px; font-size: 11.5px; color: var(--ink-3); line-height: 1.5; }
+.st-engine-note code,
+.st-engine-code {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--pill-bg);
+}
+.st-engine-empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 2px 12px;
+}
+.st-engine-empty-text { font-size: 12px; color: var(--ink-3); line-height: 1.5; }
+.st-engine-form-title { font-size: 12px; font-weight: 650; color: var(--ink); margin-top: 8px; }
+
+.spot-root.reduce-motion .engine-switch,
+.spot-root.reduce-motion .engine-switch:hover { transition: none; transform: none; }

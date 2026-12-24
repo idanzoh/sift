@@ -1,0 +1,24 @@
+# Standalone — this plugin is built on its own, not as part of the app workspace.
+[workspace]
+
+[package]
+name = "sift-plugin-hello"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.92"
+license = "MIT"
+publish = false
+description = "The minimal Sift provider plugin template (greets you)."
+
+[[bin]]
+name = "sift-plugin-hello"
+path = "src/main.rs"
+
+[dependencies]
+sift-plugin-sdk = { path = "../../../crates/sift-plugin-sdk" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = "s"
+strip = true

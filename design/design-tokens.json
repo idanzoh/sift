@@ -1,0 +1,857 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "meta": {
+    "name": "Sift for Windows — glass design tokens",
+    "version": "0.1.0",
+    "status": "design-preview",
+    "updated": "2026-12-22",
+    "description": "Single source of truth for the glass visual language of Sift for Windows. The material is HyperGlass, adapted from rf-glass in gelenmedya/rustyfiles (MIT, © Özer Güzel / gelenmedya; optical model after tomacco/amazing-glass, MIT, © 2026 Ivan Tomac). design/tokens.css is generated from this file by proto/gen_tokens.py. Values describe the 1440 × 900 reference stage; sizes scale with the user's screen and DPI.",
+    "themes": [
+      "light",
+      "dark",
+      "high-contrast-light",
+      "high-contrast-dark"
+    ],
+    "materials": [
+      "clear",
+      "tinted",
+      "opaque"
+    ],
+    "referenceViewport": {
+      "widthPx": 1440,
+      "heightPx": 900,
+      "renderScale": 2
+    },
+    "fontPolicy": "Windows-native Segoe UI Variable first; no macOS-only typefaces or chrome.",
+    "glassModel": "HyperGlass (rf-glass) · LookParams frost/tint/refraction/saturation · clear-lens selection · backdrop-luma adaptive tone",
+    "attribution": {
+      "name": "rf-glass (HyperGlass)",
+      "source": "https://github.com/gelenmedya/rustyfiles (crates/rf-glass, commit 7adc402)",
+      "license": "MIT",
+      "copyright": "© Özer Güzel / gelenmedya",
+      "upstreamNotice": "Optical model after tomacco/amazing-glass (MIT, © 2026 Ivan Tomac); shader written from its numbers/formulas.",
+      "nativeUse": "Reuse or fork crates/rf-glass: Windows.Graphics.Capture (Win11 24H2+) or DXGI Desktop Duplication, D3D11 + DirectComposition behind the WebView2/GPUI scene. The browser prototype only approximates the rf-glass mip chain with three pre-blurred textures."
+    }
+  },
+  "color": {
+    "themes": {
+      "light": {
+        "ink": "#0b0f17",
+        "inkSecondary": "#252e3d",
+        "inkMuted": "#2b3547",
+        "inkTertiary": "#3a4558",
+        "inkPlaceholder": "#232c3b",
+        "accent": "#003a9e",
+        "accentStrong": "#002f85",
+        "accentSoft": "rgba(0, 58, 158, 0.12)",
+        "onAccent": "#ffffff",
+        "hairline": "rgba(13, 22, 42, 0.10)",
+        "hairlineStrong": "rgba(13, 22, 42, 0.16)",
+        "hairlineStrongest": "rgba(13, 22, 42, 0.28)",
+        "hover": "rgba(13, 22, 42, 0.055)",
+        "pressed": "rgba(13, 22, 42, 0.10)",
+        "selected": "rgba(255, 255, 255, 0.56)",
+        "selectedLine": "rgba(255, 255, 255, 0.86)",
+        "selectionBg": "rgba(255, 255, 255, 0.56)",
+        "selectionInk": "#0b0f17",
+        "selectionInkSecondary": "#252e3d",
+        "selectionInkMuted": "#2b3547",
+        "chipBg": "rgba(255, 255, 255, 0.36)",
+        "chipBgActive": "rgba(255, 255, 255, 0.82)",
+        "chipInk": "#252e3d",
+        "chipInkActive": "#10141d",
+        "chipLine": "rgba(13, 22, 42, 0.07)",
+        "pillBg": "rgba(13, 22, 42, 0.065)",
+        "pillBgStrong": "rgba(13, 22, 42, 0.11)",
+        "pillLine": "rgba(13, 22, 42, 0.07)",
+        "recess": "rgba(255, 255, 255, 0.40)",
+        "recess2": "rgba(255, 255, 255, 0.64)",
+        "recessLine": "rgba(255, 255, 255, 0.62)",
+        "footerBg": "rgba(255, 255, 255, 0.12)",
+        "kbdBg": "rgba(255, 255, 255, 0.58)",
+        "kbdInk": "#252e3d",
+        "kbdLine": "rgba(13, 22, 42, 0.13)",
+        "menuBg": "rgba(249, 250, 254, 0.88)",
+        "menuInk": "#10141d",
+        "toastBg": "rgba(19, 23, 33, 0.92)",
+        "toastInk": "#f7f9fd",
+        "scrim": "rgba(6, 12, 24, 0.26)",
+        "scrimSoft": "rgba(6, 12, 24, 0.14)",
+        "glassFallback": "rgba(242, 245, 252, 0.84)",
+        "glassEdge": "rgba(255, 255, 255, 0.68)",
+        "shadowFar": "rgba(6, 14, 32, 0.46)",
+        "shadowNear": "rgba(6, 14, 32, 0.24)",
+        "rowIconShadow": "0 2px 6px rgba(15, 25, 45, 0.20), 0 0 0 0.5px rgba(15, 25, 45, 0.10)",
+        "thumbShadow": "0 4px 12px rgba(15, 25, 45, 0.18), 0 0 0 0.5px rgba(15, 25, 45, 0.10)",
+        "focusRing": "#003a9e",
+        "focusRingSoft": "rgba(0, 58, 158, 0.22)",
+        "danger": "#b3261e",
+        "success": "#0b6b43",
+        "warning": "#8a5200",
+        "scrollThumb": "rgba(20, 30, 50, 0.22)",
+        "scrollThumbHover": "rgba(20, 30, 50, 0.36)",
+        "taskbarBg": "rgba(238, 243, 251, 0.62)",
+        "taskbarInk": "rgba(16, 22, 34, 0.86)",
+        "taskbarHover": "rgba(255, 255, 255, 0.42)",
+        "taskbarLine": "rgba(255, 255, 255, 0.45)",
+        "taskbarActive": "rgba(255, 255, 255, 0.55)",
+        "desktopIconInk": "rgba(255, 255, 255, 0.96)",
+        "desktopIconShadow": "0 1px 5px rgba(0, 0, 0, 0.55), 0 0 14px rgba(0, 0, 0, 0.28)",
+        "shadowSoft": "0 4px 22px rgba(0, 0, 0, 0.26)"
+      },
+      "dark": {
+        "ink": "#ffffff",
+        "inkSecondary": "#f1f5fb",
+        "inkMuted": "#e5ecf6",
+        "inkTertiary": "#d5deeb",
+        "inkPlaceholder": "rgba(241, 245, 251, 0.92)",
+        "accent": "#cfe8ff",
+        "accentStrong": "#eef7ff",
+        "accentSoft": "rgba(207, 232, 255, 0.18)",
+        "onAccent": "#04101f",
+        "hairline": "rgba(255, 255, 255, 0.11)",
+        "hairlineStrong": "rgba(255, 255, 255, 0.18)",
+        "hairlineStrongest": "rgba(255, 255, 255, 0.30)",
+        "hover": "rgba(255, 255, 255, 0.075)",
+        "pressed": "rgba(255, 255, 255, 0.13)",
+        "selected": "rgba(255, 255, 255, 0.145)",
+        "selectedLine": "rgba(255, 255, 255, 0.25)",
+        "selectionBg": "rgba(255, 255, 255, 0.145)",
+        "selectionInk": "#ffffff",
+        "selectionInkSecondary": "#f1f5fb",
+        "selectionInkMuted": "#e5ecf6",
+        "chipBg": "rgba(255, 255, 255, 0.085)",
+        "chipBgActive": "rgba(255, 255, 255, 0.20)",
+        "chipInk": "#e5ecf6",
+        "chipInkActive": "#ffffff",
+        "chipLine": "rgba(255, 255, 255, 0.08)",
+        "pillBg": "rgba(255, 255, 255, 0.10)",
+        "pillBgStrong": "rgba(255, 255, 255, 0.16)",
+        "pillLine": "rgba(255, 255, 255, 0.10)",
+        "recess": "rgba(255, 255, 255, 0.085)",
+        "recess2": "rgba(255, 255, 255, 0.13)",
+        "recessLine": "rgba(255, 255, 255, 0.16)",
+        "footerBg": "rgba(255, 255, 255, 0.035)",
+        "kbdBg": "rgba(255, 255, 255, 0.11)",
+        "kbdInk": "#e5ecf6",
+        "kbdLine": "rgba(255, 255, 255, 0.14)",
+        "menuBg": "rgba(28, 33, 46, 0.92)",
+        "menuInk": "#f7f9fd",
+        "toastBg": "rgba(246, 248, 253, 0.95)",
+        "toastInk": "#10141d",
+        "scrim": "rgba(3, 7, 16, 0.42)",
+        "scrimSoft": "rgba(3, 7, 16, 0.26)",
+        "glassFallback": "rgba(20, 24, 35, 0.84)",
+        "glassEdge": "rgba(255, 255, 255, 0.22)",
+        "shadowFar": "rgba(0, 0, 0, 0.62)",
+        "shadowNear": "rgba(0, 0, 0, 0.38)",
+        "rowIconShadow": "0 3px 9px rgba(0, 0, 0, 0.36), 0 0 0 0.5px rgba(255, 255, 255, 0.08)",
+        "thumbShadow": "0 5px 14px rgba(0, 0, 0, 0.34), 0 0 0 0.5px rgba(255, 255, 255, 0.10)",
+        "focusRing": "#cfe8ff",
+        "focusRingSoft": "rgba(207, 232, 255, 0.26)",
+        "danger": "#ff9a9a",
+        "success": "#6fe0a8",
+        "warning": "#ffcd7a",
+        "scrollThumb": "rgba(255, 255, 255, 0.24)",
+        "scrollThumbHover": "rgba(255, 255, 255, 0.40)",
+        "taskbarBg": "rgba(14, 19, 30, 0.62)",
+        "taskbarInk": "rgba(246, 249, 255, 0.90)",
+        "taskbarHover": "rgba(255, 255, 255, 0.10)",
+        "taskbarLine": "rgba(255, 255, 255, 0.10)",
+        "taskbarActive": "rgba(255, 255, 255, 0.14)",
+        "desktopIconInk": "rgba(255, 255, 255, 0.96)",
+        "desktopIconShadow": "0 1px 5px rgba(0, 0, 0, 0.60), 0 0 14px rgba(0, 0, 0, 0.32)",
+        "shadowSoft": "0 4px 22px rgba(0, 0, 0, 0.26)"
+      }
+    },
+    "highContrast": {
+      "light": {
+        "ink": "#000000",
+        "inkSecondary": "#101010",
+        "inkMuted": "#1e1e1e",
+        "inkTertiary": "#2b2b2b",
+        "inkPlaceholder": "#101010",
+        "accent": "#004fc4",
+        "accentStrong": "#003d99",
+        "accentSoft": "rgba(0, 79, 196, 0.16)",
+        "onAccent": "#ffffff",
+        "hairline": "rgba(0, 0, 0, 0.52)",
+        "hairlineStrong": "rgba(0, 0, 0, 0.70)",
+        "hairlineStrongest": "#000000",
+        "hover": "rgba(0, 0, 0, 0.09)",
+        "pressed": "rgba(0, 0, 0, 0.16)",
+        "selected": "#0b57d0",
+        "selectedLine": "#0b57d0",
+        "selectionBg": "#0b57d0",
+        "selectionInk": "#ffffff",
+        "selectionInkSecondary": "#ffffff",
+        "selectionInkMuted": "#f0f5ff",
+        "chipBg": "rgba(255, 255, 255, 0.94)",
+        "chipBgActive": "#000000",
+        "chipInk": "#000000",
+        "chipInkActive": "#ffffff",
+        "chipLine": "#000000",
+        "pillBg": "rgba(255, 255, 255, 0.95)",
+        "pillBgStrong": "rgba(255, 255, 255, 0.10)",
+        "pillLine": "#000000",
+        "kbdBg": "#ffffff",
+        "kbdInk": "#000000",
+        "kbdLine": "#000000",
+        "focusRing": "#004fc4",
+        "scrollThumb": "rgba(0, 0, 0, 0.60)",
+        "shadowSoft": "0 4px 22px rgba(0, 0, 0, 0.26)"
+      },
+      "dark": {
+        "ink": "#ffffff",
+        "inkSecondary": "#f2f4f7",
+        "inkMuted": "#dfe4ec",
+        "inkTertiary": "#c9d0db",
+        "inkPlaceholder": "rgba(242, 244, 247, 0.94)",
+        "accent": "#9bd1ff",
+        "accentStrong": "#c4e3ff",
+        "accentSoft": "rgba(155, 209, 255, 0.20)",
+        "onAccent": "#04101f",
+        "hairline": "rgba(255, 255, 255, 0.58)",
+        "hairlineStrong": "rgba(255, 255, 255, 0.78)",
+        "hairlineStrongest": "#ffffff",
+        "hover": "rgba(255, 255, 255, 0.14)",
+        "pressed": "rgba(255, 255, 255, 0.22)",
+        "selected": "#9bd1ff",
+        "selectedLine": "#ffffff",
+        "selectionBg": "#9bd1ff",
+        "selectionInk": "#04101f",
+        "selectionInkSecondary": "#04101f",
+        "selectionInkMuted": "#0d2238",
+        "chipBg": "rgba(0, 0, 0, 0.72)",
+        "chipBgActive": "#ffffff",
+        "chipInk": "#ffffff",
+        "chipInkActive": "#000000",
+        "chipLine": "#ffffff",
+        "pillBg": "rgba(0, 0, 0, 0.68)",
+        "pillBgStrong": "rgba(255, 255, 255, 0.20)",
+        "pillLine": "#ffffff",
+        "kbdBg": "#000000",
+        "kbdInk": "#ffffff",
+        "kbdLine": "#ffffff",
+        "focusRing": "#ffffff",
+        "scrollThumb": "rgba(255, 255, 255, 0.70)",
+        "shadowSoft": "0 4px 22px rgba(0, 0, 0, 0.26)"
+      }
+    },
+    "materialFallbacks": {
+      "light": {
+        "clear": "rgba(255, 255, 255, 0.48)",
+        "tinted": "rgba(245, 247, 253, 0.74)",
+        "opaque": "rgba(246, 247, 250, 0.96)"
+      },
+      "dark": {
+        "clear": "rgba(12, 17, 30, 0.62)",
+        "tinted": "rgba(19, 24, 37, 0.80)",
+        "opaque": "rgba(24, 26, 32, 0.97)"
+      }
+    },
+    "contrastNotes": {
+      "standard": "WCAG 2.2 AA: 4.5:1 for text below 18.66 px bold / 24 px, 3:1 for large text and UI boundaries.",
+      "method": "Measured on 1× prototype renders (1440×900). For each rendered text run, background pixels inside the text line box were isolated from glyph pixels and the median background luminance was used for the WCAG ratio. 28 views × 658 text runs across Tidal Glass, Solar Dune and Alpine Bloom with Tinted, Clear, Opaque, Reduce transparency and High contrast.",
+      "verifiedWorstSampled": {
+        "overall": "5.29:1 — Clear dark over Solar Dune (chip count), 658 text runs, 0 below 4.5:1",
+        "primaryText": "5.51:1 — Clear light over Alpine Bloom (section label)",
+        "secondaryText": "5.29:1 — Clear dark over Solar Dune (chip count)",
+        "mutedText": "7.73:1 — dark Tinted over Tidal Glass (index status)",
+        "selectionLens": "8.25:1 — selected row subtitle over the clear lens, Clear dark over Tidal Glass (8.82:1 Tinted; 10.35:1 preview)",
+        "tintedLight": "6.05:1 (Tinted, Alpine Bloom, 162 runs; non-HC min)",
+        "tintedDark": "6.70:1 (Tinted, Tidal/Solar, 292 runs)",
+        "clear": "5.29:1 (Clear, both tones over Tidal/Solar/Alpine, 102 runs)",
+        "opaque": "9.69:1 (Opaque, both tones, 102 runs)",
+        "reducedAndHighContrast": "5.84:1 (High contrast light selected subtitle), 8.70:1 reduced light, 9.30:1 reduced dark, 9.94:1 HC dark",
+        "placeholder": "6.31:1 — light placeholder over Alpine Bloom"
+      },
+      "warning": "Ratios cover the three prototype wallpapers and the seeded scenes only. Re-measure against live Windows.Graphics.Capture backdrops before shipping; the app-level surface wash exists specifically to keep secondary text legible on vivid local backdrop regions."
+    }
+  },
+  "typography": {
+    "family": {
+      "display": "\"Segoe UI Variable Display\", \"Segoe UI Variable\", \"Inter\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "text": "\"Segoe UI Variable Text\", \"Segoe UI Variable\", \"Inter\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "mono": "\"Cascadia Code\", \"Cascadia Mono\", \"Consolas\", ui-monospace, \"SFMono-Regular\", monospace"
+    },
+    "scale": {
+      "query": {
+        "size": "24px",
+        "weight": 600,
+        "tracking": "-0.022em",
+        "lineHeight": 40
+      },
+      "previewHeroTitle": {
+        "size": "18px",
+        "weight": 650,
+        "tracking": "-0.022em",
+        "lineHeight": 1.22
+      },
+      "resultTitle": {
+        "size": "14.5px",
+        "weight": 600,
+        "tracking": "-0.010em",
+        "lineHeight": 1.28
+      },
+      "section": {
+        "size": "12.5px",
+        "weight": 600,
+        "tracking": "-0.003em"
+      },
+      "body": {
+        "size": "12.5px",
+        "weight": 450,
+        "lineHeight": 1.3
+      },
+      "caption": {
+        "size": "11.5px",
+        "weight": 500,
+        "lineHeight": 1.3
+      },
+      "kicker": {
+        "size": "10.5px",
+        "weight": 700,
+        "tracking": "0.075em",
+        "textTransform": "uppercase"
+      }
+    }
+  },
+  "geometry": {
+    "stage": {
+      "widthPx": 1440,
+      "heightPx": 900,
+      "taskbarHeightPx": 48,
+      "desktopWidthPx": 1440,
+      "desktopHeightPx": 900
+    },
+    "radius": {
+      "panel": "32px",
+      "quicklook": "34px",
+      "settings": "28px",
+      "quickkeys": "32px",
+      "card": "16px",
+      "row": "14px",
+      "badge": "11px",
+      "chip": "9px",
+      "pill": "999px"
+    },
+    "panel": {
+      "topPx": 132,
+      "searchRowHeightPx": 68,
+      "chipsRowHeightPx": 46,
+      "footerHeightPx": 40,
+      "previewBodyHeightPx": 544,
+      "previewWidthPx": 360,
+      "widths": {
+        "idle": 680,
+        "results": 680,
+        "preview": 1040,
+        "apps": 780,
+        "files": 820,
+        "actions": 700,
+        "clipboard": 1040,
+        "composer": 680
+      },
+      "leftPositions": {
+        "idle": 254,
+        "centered680": 380,
+        "centered1040": 200,
+        "apps780": 330,
+        "files820": 310,
+        "actions700": 370
+      },
+      "bodyMinHeightPx": 150,
+      "bodyMaxHeightPx": 544,
+      "homeHeightPx": 473,
+      "calcHeightPx": 330,
+      "emptyHeightPx": 379,
+      "previewHeightPx": 698,
+      "appsHeightPx": 698,
+      "filesHeightPx": 698,
+      "actionsMinHeightPx": 652,
+      "clipboardHeightPx": 652
+    },
+    "modeDock": {
+      "circleSizePx": 52,
+      "gapPx": 10,
+      "offsetLeftPx": 14,
+      "topPx": 132
+    },
+    "quicklook": {
+      "widthPx": 820,
+      "heightPx": 642,
+      "topPx": 98,
+      "centeredLeftPx": 310
+    },
+    "settings": {
+      "widthPx": 1032,
+      "heightPx": 708,
+      "topPx": 96,
+      "centeredLeftPx": 204
+    },
+    "quickkeys": {
+      "widthPx": 524,
+      "topPx": 186,
+      "centeredLeftPx": 458,
+      "minHeightPx": 300
+    },
+    "preview": {
+      "widthPx": 360,
+      "paneBorderPx": 1,
+      "heroHeightPx": 164
+    },
+    "cornerShape": "rounded box with circular corners (HyperGlass ShapeDist; r = min(radius, halfSize))"
+  },
+  "material": {
+    "summary": "HyperGlass: the desktop behind the window is captured live into a mip chain, graded per LookParams, refracted through a rounded-box height profile with a Snell rim shift, lit with a directional rim/specular line, and composited with a clear-lens selection pill and backdrop-luma adaptive tone.",
+    "implementationInPrototype": "WebGL1 fragment shader in design/prototype/index.html (source: proto/glass.js). Three pre-blurred textures (rim, full, lens) approximate the rf-glass mip chain; selection pill and tone are live per surface. CSS fallback is only used when WebGL is unavailable or reduced transparency/high contrast replaces WebGL.",
+    "provenance": {
+      "model": "rf-glass (HyperGlass)",
+      "source": "gelenmedya/rustyfiles · crates/rf-glass · commit 7adc402",
+      "license": "MIT",
+      "copyright": "© Özer Güzel / gelenmedya",
+      "upstreamNotice": "Optical model after tomacco/amazing-glass (MIT, © 2026 Ivan Tomac); shader written from its numbers/formulas.",
+      "intendedNativeUse": "Reuse/fork crates/rf-glass with Windows.Graphics.Capture (Win11 24H2+, borderless) or DXGI Desktop Duplication + D3D11 + DirectComposition behind the WebView2/GPUI scene. The browser prototype approximates the optical model only.",
+      "upstreamFiles": [
+        "crates/rf-glass/src/lib.rs",
+        "crates/rf-glass/src/glass.hlsl",
+        "crates/rf-glass/src/gpu.rs",
+        "crates/rf-glass/src/lens.rs",
+        "crates/rf-glass/src/spring.rs",
+        "crates/rf-glass/src/luma.rs",
+        "crates/rf-glass/src/capture.rs",
+        "crates/rf-glass/src/wgc.rs"
+      ]
+    },
+    "lookParams": {
+      "type": "Four 0..100 numbers per LookParams; clamped; NaN/absent falls back to default.",
+      "names": [
+        "frost",
+        "tint",
+        "refraction",
+        "saturation"
+      ],
+      "default": {
+        "frost": 52,
+        "tint": 50,
+        "refraction": 67,
+        "saturation": 62
+      },
+      "pieceFormula": "piece(v, at, lo, def, hi) = v <= at ? def + (def - lo) * (v / at - 1) : def + (hi - def) * ((v - at) / (100 - at))",
+      "derivation": {
+        "depth": "piece(refraction, 67, 0, 1.6, 2.4)",
+        "blurSigmaCssPx": "piece(frost, 52, 0, 10.351, 20.0)",
+        "saturate": "piece(saturation, 62, 1.0, 2.252, 3.0)",
+        "darkTintAlpha": "piece(tint, 50, 0, 0.10, 0.20)",
+        "lightTintAlpha": "piece(tint, 50, 0, 0.70, 0.92)",
+        "darkLuminance": "piece(tint, 50, 1.0, 0.80, 0.60)",
+        "lightLuminance": 1.0,
+        "darkContrast": 1.0,
+        "lightContrast": 0.9
+      }
+    },
+    "regularLook": {
+      "bezel": 0.421,
+      "maxBezelPx": 44,
+      "smallShapeBoundPx": 160,
+      "smallShapeRimShareMax": "1/3 of short side",
+      "zoom": 1.0,
+      "dispersion": 0.0,
+      "rim": 0.25,
+      "rimWidthCssPx": 0.3,
+      "shade": 0.03,
+      "lightDeg": -135,
+      "rimFrost": 0.12,
+      "ior": 1.5,
+      "darkTint": [
+        0.0784313725490196,
+        0.0784313725490196,
+        0.09411764705882353
+      ],
+      "lightTint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "note": "Derived values are for the Tinted preset (LookParams default). Clear/Opaque derive their own depth, sigma, saturate, luminance, contrast and tint alpha from the same formulas."
+    },
+    "lens": {
+      "name": "clear lens (selection pill)",
+      "params": {
+        "frost": 4.0,
+        "rimMax": 10.0,
+        "rimFrac": 0.45,
+        "depth": 0.9,
+        "zoom": 1.04,
+        "bright": 1.08,
+        "highlight": 0.6,
+        "darkLine": 0.2,
+        "shadow": 0.22,
+        "shadowDy": 1.5,
+        "shadowBlur": 8.0
+      },
+      "tint": {
+        "light": "alpha = paneTint + (1 - paneTint) * 0.4",
+        "dark": "alpha = 0.10",
+        "rgb": [
+          1,
+          1,
+          1
+        ]
+      },
+      "render": "Shadow on glass: logistic shadow/(1+exp(1.702*d2/sig)), sig=max(shadowBlur*0.5, 0.01). Lens coverage from BoxDist; clear backdrop sampled at lens frost with RimShift and zoom squeeze; grade, brighten, tint; white edgeLine=exp(-((Dd-0.8rw)/rw)^2)*(0.25+0.75*lit) + glow=exp(-Dd/(0.5*B*s))*0.2*lit, alpha=min(1,(edgeLine+glow)*aa*highlight); dark line back light exp(-((Dd-2.4rw)/(1.2rw))^2)*back*aa*darkLine; composite c*covL + base*(1-covL). Max 8 lenses natively; the prototype draws one selection lens.",
+      "appLegibilityNote": "The app-level surface wash is also mixed into the lens at 0.75 × material wash alpha so selected label text keeps AA contrast while the lens still reads clearer/crisper than the frosted panel."
+    },
+    "optics": {
+      "shape": "ShapeDist rounded box with circular corners; rO=min(max(r, B), half); B=max(4, min(maxBezel 44, shortSide*bezel)); for shapes <160 px the rim band is capped at 1/3 of the short side.",
+      "heightProfile": "H(t) = (t*(4 - t*(6 - t*(4 - t))))^0.25 = 1 - (1-t)^4",
+      "rimShift": "slope = (H(t+0.001)-H(t))/0.001 * T/B; inc=atan(slope); refr=asin(sin(inc)/1.5); shift = T*tan(inc-refr)",
+      "frost": "13-tap Jimenez mip blur in rf-glass; prototype computes sigma from frost and builds three pre-blurred 720×450 textures (edge 0.12σ, full σ, lens 4 px).",
+      "grade": "luma = dot(c, Rec709); c = mix(luma, c, saturate); c = c * (lum * contrast) + 0.5 * (1 - contrast); c = mix(c, tint, tintAlpha); c = mix(c, wash.rgb, wash.a)",
+      "dispersion": "Dispersion scales the refraction vector per channel (1+disp, 1, 1-disp); 0 by default.",
+      "rim": "L=(cosθ,sinθ); facing=dot(n,L); lit=pow(max(0,facing),1.6); back=pow(max(0,-facing),2.2)*0.55; rw=max(rim_width*scale,1 device px); ln=exp(-(D/rw)^2)*(0.22+0.78*(lit+back)); soft=exp(-D/(0.55*B))*0.22*(lit+0.6*back); alpha=min(1,(ln+soft)*aa*rim); shade=exp(-((D-1.6rw)/(0.9rw))^2)*shade*aa*(1-lit); col=mix(col,white,alpha); col=mix(col,black,shade).",
+      "coverage": "shapeCov = clamp(D * dpr + 0.5, 0, 1); output premultiplied col*shapeCov, shapeCov.",
+      "webglUniforms": [
+        "u_blurEdge",
+        "u_blurFull",
+        "u_blurLens",
+        "u_size",
+        "u_origin",
+        "u_desk",
+        "u_lightDir",
+        "u_dpr",
+        "u_radius",
+        "u_depth",
+        "u_bezel",
+        "u_maxBezel",
+        "u_zoom",
+        "u_dispersion",
+        "u_rimFrost",
+        "u_rim",
+        "u_rimWidth",
+        "u_shade",
+        "u_sat",
+        "u_lum",
+        "u_contrast",
+        "u_tint",
+        "u_tintAlpha",
+        "u_wash",
+        "u_lensOn",
+        "u_lensRect",
+        "u_lensClip",
+        "u_lensRadius",
+        "u_lensOpacity",
+        "u_lensFrost",
+        "u_lensRimMax",
+        "u_lensRimFrac",
+        "u_lensDepth",
+        "u_lensZoom",
+        "u_lensBright",
+        "u_lensHighlight",
+        "u_lensDarkLine",
+        "u_lensShadow",
+        "u_lensShadowDy",
+        "u_lensShadowBlur",
+        "u_lensTint"
+      ]
+    },
+    "shadow": {
+      "name": "Shadow::SOFT",
+      "opacity": 0.26,
+      "dy": 4,
+      "blur": 22,
+      "reach": 26,
+      "falloff": "alpha(d) = opacity * (1 - t^2 * (3 - 2t)), t = clamp(d / blur)",
+      "css": "var(--shadow-soft) = 0 4px 22px rgba(0, 0, 0, 0.26)",
+      "note": "Drawn outside the shape only; prototype uses the matching CSS surface shadow behind the transparent-corner WebGL canvas."
+    },
+    "spring": {
+      "model": "RectSpring: four independent edges [left, top, right, bottom] solved in closed form as a damped spring.",
+      "omegaLead": 22.0,
+      "omegaTrail": 15.0,
+      "zeta": 0.82,
+      "maxStepSec": 0.05,
+      "restDistancePx": 0.25,
+      "restSpeedPxPerSec": 1.0,
+      "travelEpsilonPx": 0.5,
+      "fadeSec": 0.12,
+      "growFrom": 0.92,
+      "behavior": "Leading edges are stiffer; trailing edges softer. Same key while resting snaps; same key while moving follows; a new key slides with lead/trail omegas. A new slot fades in over 120 ms and grows from 0.92 with smoothstep; removal fades over 120 ms. At rest no redraw is needed. Reduce motion snaps."
+    },
+    "tone": {
+      "name": "backdrop-luma adaptive tone",
+      "toDarkTextAbove": 0.58,
+      "toLightTextBelow": 0.46,
+      "easeMs": 300,
+      "hysteresis": true,
+      "luma": "Mean Rec.709 brightness of the raw backdrop under the window rectangle (rf-glass::tone/luma). Prototype samples a 720×450 cached copy of the wallpaper under the visible primary surface; fallback is the system theme when no luma is available.",
+      "behavior": "Above 0.58 luma: light glass + dark text. Below 0.46 luma: dark glass + light text. Between thresholds the previous polarity is held. Prototype default adaptiveTone=true; Light/Dark manual override sets state.theme; high contrast forces state.theme. Tone switches ease over 300 ms.",
+      "measuredWallpaperLuma": {
+        "tidal": {
+          "panel": 0.325,
+          "preview": 0.387,
+          "quicklook": 0.397,
+          "settings": 0.389,
+          "quickkeys": 0.403
+        },
+        "solar": {
+          "panel": 0.273,
+          "preview": 0.336,
+          "quicklook": 0.353,
+          "settings": 0.338,
+          "quickkeys": 0.348
+        },
+        "alpine": {
+          "panel": 0.793,
+          "preview": 0.714,
+          "quicklook": 0.75,
+          "settings": 0.73,
+          "quickkeys": 0.748
+        }
+      }
+    },
+    "materials": {
+      "clear": {
+        "label": "Clear",
+        "look": {
+          "frost": 10,
+          "tint": 12,
+          "refraction": 92,
+          "saturation": 72
+        },
+        "wash": {
+          "light": [
+            1.0,
+            1.0,
+            1.0,
+            0.34
+          ],
+          "dark": [
+            0.008,
+            0.01,
+            0.016,
+            0.54
+          ]
+        },
+        "intent": "Most backdrop and crisper refraction (depth 2.4, blur ≈ 2 px); light/deep wash keeps text AA over vivid regions."
+      },
+      "tinted": {
+        "label": "Tinted",
+        "look": {
+          "frost": 52,
+          "tint": 50,
+          "refraction": 67,
+          "saturation": 62
+        },
+        "wash": {
+          "light": [
+            1.0,
+            1.0,
+            1.0,
+            0.1
+          ],
+          "dark": [
+            0.012,
+            0.015,
+            0.022,
+            0.62
+          ]
+        },
+        "intent": "HyperGlass default Look; balanced frost (≈10.35 px) and Snell rim depth 1.6; the app wash ensures legibility on busy wallpapers."
+      },
+      "opaque": {
+        "label": "Opaque",
+        "look": {
+          "frost": 90,
+          "tint": 100,
+          "refraction": 14,
+          "saturation": 48
+        },
+        "wash": {
+          "light": [
+            1.0,
+            1.0,
+            1.0,
+            0.64
+          ],
+          "dark": [
+            0.03,
+            0.034,
+            0.042,
+            0.84
+          ]
+        },
+        "intent": "Maximum legibility with almost no backdrop bleed; rim and refraction remain faintly visible."
+      }
+    },
+    "surfaceWashNote": "The material wash is an app-level legibility layer applied after the HyperGlass grade/tint in the same shader (mix(col, wash.rgb, wash.a)). It does not change LookParams or rf-glass optical numbers; it is the design's counterpart to the native OS glass tint fill and is mixed into the clear lens at 0.75× alpha. Native can composite this overlay after rf-glass output or add an optional wash uniform in a fork.",
+    "accessibilityOverrides": {
+      "reducedTransparency": {
+        "wash": {
+          "light": [
+            0.962,
+            0.965,
+            0.974,
+            0.94
+          ],
+          "dark": [
+            0.086,
+            0.09,
+            0.102,
+            0.94
+          ]
+        },
+        "depth": 0,
+        "zoom": 1,
+        "blurSigmaCssPx": 20,
+        "saturate": 1.05,
+        "rim": 0.1,
+        "shade": 0.02,
+        "lens": false,
+        "selection": "CSS solid translucent glide (no WebGL clear lens)"
+      },
+      "highContrast": {
+        "wash": {
+          "light": [
+            0.988,
+            0.99,
+            0.994,
+            0.97
+          ],
+          "dark": [
+            0.018,
+            0.02,
+            0.026,
+            0.97
+          ]
+        },
+        "depth": 0,
+        "zoom": 1,
+        "blurSigmaCssPx": 20,
+        "saturate": 1.0,
+        "rim": 0.05,
+        "shade": 0,
+        "lens": false,
+        "tone": "forced to state.theme",
+        "selection": "solid selection bar with 2 px focus ring; 1.5 px outer hairline"
+      }
+    },
+    "prototypeApproximation": {
+      "mipChain": "rf-glass uses a 13-tap Jimenez mip chain and anisotropic/Catmull-Rom rim sampling; the prototype builds three pre-blurred 720×450 textures (edge 0.12σ, full σ, lens 4 px) and samples them bilinearly in WebGL1.",
+      "derivatives": "No dFdx/dFdy in WebGL1; masks use clamp(D*dpr + 0.5) anti-aliasing and rim width 1 device px fallback.",
+      "lenses": "One active selection lens per panel (native supports MAX_LENSES 8 with clip rect).",
+      "capture": "Backdrops are procedural 1440×900 wallpapers; native captures the live desktop through rf-glass.",
+      "dispersion": "Implemented but disabled (0) by default as in HyperGlass Look::regular."
+    },
+    "cssFallback": {
+      "strategy": "If WebGL is unavailable, or before the first frame, use the translucent CSS surface plus inset rim and shadow. Radius and edge highlight match the shader silhouette; refraction/lens are dropped.",
+      "border": "1px solid var(--glass-edge)",
+      "insetRim": "inset 0 0 0 0.5px var(--glass-edge)",
+      "light": {
+        "clear": "rgba(255, 255, 255, 0.42)",
+        "tinted": "rgba(248, 250, 254, 0.80)",
+        "opaque": "rgba(253, 254, 255, 0.96)"
+      },
+      "dark": {
+        "clear": "rgba(14, 20, 34, 0.68)",
+        "tinted": "rgba(16, 21, 32, 0.84)",
+        "opaque": "rgba(28, 31, 38, 0.97)"
+      }
+    }
+  },
+  "motion": {
+    "durations": {
+      "instant": "90ms",
+      "fast": "160ms",
+      "base": "240ms",
+      "panel": "320ms",
+      "slow": "460ms",
+      "glide": "190ms",
+      "wallpaper": "520ms"
+    },
+    "easings": {
+      "out": "cubic-bezier(0.22, 0.90, 0.28, 1)",
+      "in": "cubic-bezier(0.40, 0, 0.90, 0.30)",
+      "spring": "cubic-bezier(0.20, 0.90, 0.25, 1.06)",
+      "springSoft": "cubic-bezier(0.24, 0.86, 0.26, 1.02)",
+      "glide": "cubic-bezier(0.20, 0.85, 0.25, 1)"
+    },
+    "patterns": {
+      "panelResize": "left/top/width/height animate over 320ms springSoft; preview pane slides in 360px wide",
+      "selectionGlide": "Selection pill is a HyperGlass clear lens rendered by the glass shader; its four edges run closed-form damped springs (omegaLead 22, omegaTrail 15, zeta 0.82; rest 0.25 px / 1 px/s), a new slot fades in over 120 ms and grows from 0.92. CSS frosted glide is the fallback and the solid selection bar for reduced transparency/high contrast. Reduce motion snaps.",
+      "quickLook": "scale 0.97 → 1 with opacity and blur over 320ms springSoft",
+      "settingsAndSheets": "fade + 14px rise over 320ms springSoft",
+      "rows": "staggered 18ms reveal, disabled with reduce motion"
+    },
+    "reducedMotion": {
+      "behavior": "Set --dur-* to 0.01ms and remove stagger, spring, glide and wallpaper cross-fade. Functionality and state transitions remain instantaneous.",
+      "mirrors": "Windows 11 Settings → Accessibility → Visual effects → Animation effects"
+    },
+    "lensSpring": {
+      "omegaLead": 22.0,
+      "omegaTrail": 15.0,
+      "zeta": 0.82,
+      "maxStepSec": 0.05,
+      "restDistancePx": 0.25,
+      "restSpeedPxPerSec": 1.0,
+      "fadeSec": 0.12,
+      "growFrom": 0.92
+    }
+  },
+  "elevation": {
+    "panelShadow": "0 4px 22px rgba(0, 0, 0, 0.26)",
+    "zIndex": {
+      "wallpaper": 0,
+      "taskbar": 25,
+      "sift": 30,
+      "scrim": 35,
+      "quicklook": 40,
+      "quickkeys": 45,
+      "settings": 50,
+      "menu": 60,
+      "toast": 70,
+      "labToggle": 90,
+      "labDrawer": 95
+    },
+    "hyperGlassSoftShadow": {
+      "opacity": 0.26,
+      "dy": 4,
+      "blur": 22
+    }
+  },
+  "iconography": {
+    "glyphGridPx": 24,
+    "glyphStrokePx": 1.8,
+    "glyphLinecap": "round",
+    "glyphLinejoin": "round",
+    "appTileViewBoxPx": 64,
+    "appTileRadius": 16,
+    "wallpapers": [
+      "tidal",
+      "solar",
+      "alpine"
+    ],
+    "artworkOrigin": "All icons, app tiles, illustrations and wallpapers are original procedural or inline SVG assets created for this prototype. No Apple artwork, SF Symbols, macOS wallpapers or third-party icon fonts are used.",
+    "manifest": "design/icons/icons.json"
+  },
+  "keyboard": {
+    "summon": "Alt+Space",
+    "typing": "Any printable key focuses the search field; Space types unless a result was explicitly selected",
+    "navigate": "ArrowUp / ArrowDown; ArrowLeft / ArrowRight in grids; Up recalls previous search from an empty home field",
+    "open": "Enter opens the selected result; Ctrl+Enter reveals in File Explorer",
+    "preview": "ArrowRight or Tab opens the preview pane; ArrowLeft or Tab closes it",
+    "quickLook": "Space opens Quick Look only after explicit selection (arrow/pointer); Alt+P opens Quick Look for the selected result or the first quick-lookable result; Escape or Space closes; arrows step through quick-lookable results; typing closes Quick Look and appends to the query",
+    "modes": {
+      "Ctrl+1": "Applications",
+      "Ctrl+2": "Files",
+      "Ctrl+3": "Actions",
+      "Ctrl+4": "Clipboard"
+    },
+    "settings": "Ctrl+,",
+    "web": "Ctrl+B searches the web for the current query",
+    "clipboard": "Enter copies; Delete removes the selected item",
+    "escape": "Escape unwinds one layer: capture → menu → preview → non-home mode/query → dismiss home",
+    "quickKeyCapture": "1–3 letters or digits, Enter saves, Backspace edits, Escape cancels"
+  }
+}

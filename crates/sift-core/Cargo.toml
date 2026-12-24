@@ -1,0 +1,40 @@
+[package]
+name = "sift-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Core domain model, query parsing, search engine, provider traits, config store and hotkey bindings for Sift for Windows."
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+log.workspace = true
+rusqlite = { version = "0.44", features = ["bundled"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+unicode-normalization = "0.1"
+encoding_rs = "0.8"
+chardetng = "1"
+zip = { version = "9", default-features = false, features = ["deflate-flate2"] }
+quick-xml = "0.43"
+pdf-extract = "0.12"
+lopdf = "0.42"
+lofty = "0.26"
+exif = { package = "kamadak-exif", version = "0.6" }
+imagesize = "0.15"
+mailparse = "0.19"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62.2", features = [
+    "Win32_Foundation",
+    "Win32_Storage_FileSystem",
+    "Win32_System_IO",
+    "Win32_System_Threading",
+    "Win32_Security",
+] }
+
+[dev-dependencies]
+tempfile = "3"

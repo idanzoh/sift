@@ -1,0 +1,159 @@
+/* Production overlay wiring on top of the design-system stylesheet (prototype.css). */
+
+html, body, #root { background: transparent; }
+#root { position: fixed; inset: 0; }
+
+.spot-root {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-optical-sizing: auto;
+  font-size: 14px;
+  line-height: 1.35;
+  --glide-radius: 14px;
+  --spot-x: 0px;
+  --spot-y: 0px;
+  --spot-w: 680px;
+  --spot-h: 473px;
+  --wash: rgba(255, 255, 255, 0.10);
+  user-select: none;
+  cursor: default;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Material fallback surfaces and wash (data-material sits on the root, not on a descendant).
+   Light washes are tuned up from the prototype's 0.10 Tinted wash so dark text keeps Apple-like
+   legibility over mixed live desktops (dark wallpaper + a bright window behind the panel). */
+.spot-root[data-material="clear"] { --glass-fallback: rgba(255, 255, 255, 0.42); --wash: rgba(255, 255, 255, 0.36); }
+.spot-root[data-material="tinted"] { --glass-fallback: rgba(248, 250, 254, 0.80); --wash: rgba(255, 255, 255, 0.44); }
+.spot-root[data-material="opaque"] { --glass-fallback: rgba(253, 254, 255, 0.96); --wash: rgba(255, 255, 255, 0.70); }
+.spot-root[data-theme="dark"][data-material="clear"] { --glass-fallback: rgba(14, 20, 34, 0.68); --wash: rgba(2, 3, 6, 0.50); }
+.spot-root[data-theme="dark"][data-material="tinted"] { --glass-fallback: rgba(16, 21, 32, 0.84); --wash: rgba(3, 4, 8, 0.62); }
+.spot-root[data-theme="dark"][data-material="opaque"] { --glass-fallback: rgba(28, 31, 38, 0.97); --wash: rgba(8, 9, 12, 0.86); }
+
+/* T0 solid tier (reduce transparency / high contrast / transparency off). */
+.spot-root[data-tier="solid"] { --glass-fallback: rgba(244, 247, 252, 0.985); }
+.spot-root[data-tier="solid"][data-theme="dark"] { --glass-fallback: rgba(18, 22, 32, 0.985); }
+
+.spot-root.high-contrast[data-theme="light"] { --glass-fallback: rgba(255, 255, 255, 0.99); --wash: rgba(255, 255, 255, 0.9); }
+.spot-root.high-contrast[data-theme="dark"] { --glass-fallback: rgba(8, 10, 14, 0.99); --wash: rgba(8, 10, 14, 0.9); }
+
+.glass-shell { background: transparent; }
+
+/* Fallback tier: CSS material wash over the native acrylic backdrop / solid wash. */
+.spot-root.glass-fallback .glass-shell {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.02) 32%, rgba(255, 255, 255, 0.04)),
+    var(--glass-fallback);
+  -webkit-backdrop-filter: blur(34px) saturate(1.6);
+  backdrop-filter: blur(34px) saturate(1.6);
+  border: 1px solid var(--glass-edge);
+}
+.spot-root[data-tier="solid"] .glass-shell,
+.spot-root.high-contrast .glass-shell {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* rf-glass tier: the native HyperGlass surface is the panel; the page supplies content only. */
+.spot-root.rf-glass .glass-shell {
+  background: transparent;
+  border-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.spot-root.rf-glass .glass-shell::after { opacity: 0.22; }
+
+.spot-root.lens-mode .selection-glide:not(.is-kbd) { opacity: 0 !important; }
+.spot-root.lens-mode .selection-glide { background: transparent; box-shadow: none; }
+.spot-root.lens-mode .selection-glide.is-kbd { box-shadow: 0 0 0 2px var(--focus-ring); }
+
+.surface-wash {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  background: var(--wash);
+}
+.spot-root[data-tier="solid"] .surface-wash,
+.spot-root.high-contrast .surface-wash { display: none; }
+.spot-root.lens-mode .surface-wash { z-index: 0; }
+
+/* Mode dock circles are not part of the native rf-glass shape: give them a glass tile always. */
+.spot-root .mode-circle.glass-shell {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.04) 40%, rgba(255, 255, 255, 0.06)),
+    var(--glass-fallback);
+  border: 1px solid var(--glass-edge);
+  -webkit-backdrop-filter: blur(26px) saturate(1.5);
+  backdrop-filter: blur(26px) saturate(1.5);
+}
+.spot-root.rf-glass .mode-circle.glass-shell {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.04) 42%, rgba(255, 255, 255, 0.08)),
+    rgba(248, 250, 254, 0.58);
+}
+.spot-root.rf-glass[data-theme="dark"] .mode-circle.glass-shell {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02) 42%, rgba(255, 255, 255, 0.04)),
+    rgba(16, 21, 32, 0.62);
+}
+.spot-root .mode-circle .surface-shadow { box-shadow: var(--shadow-soft); }
+
+/* Shell placement is driven by sift://layout (inline left/top/width/height). */
+.sift-shell {
+  left: 0;
+  top: 0;
+  width: 680px;
+  height: 473px;
+  transition: none;
+  transform-origin: 50% 12%;
+}
+.sift-shell.is-behind { opacity: 0; pointer-events: none; transform: none; }
+.sift-shell.is-dismissed { opacity: 0; pointer-events: none; transform: translateY(10px) scale(0.972); }
+
+.panel-body { overflow: hidden; }
+
+.quicklook-shell {
+  left: 0;
+  top: 0;
+  width: 820px;
+  height: 642px;
+  border-radius: var(--radius-quicklook);
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+  transition: none;
+}
+.quickkeys-shell {
+  left: 0;
+  top: 0;
+  width: 524px;
+  height: auto;
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+  transition: none;
+}
+.quicklook-shell .ql-content { background: var(--pill-bg); }
+.spot-root.rf-glass .quicklook-shell .ql-content { background: color-mix(in srgb, var(--pill-bg) 55%, transparent); }
+
+.mode-dock { left: 0; top: 0; }
+
+/* Composer tokens keep native caret/selection. */
+.token { user-select: text; cursor: text; }
+
+/* Settings window reuses the design-system type and tokens. */
+.settings-body { background: transparent; }
+
+/* Toast (shared with Settings) */
+.toast { position: absolute; left: 50%; bottom: 62px; z-index: 70; transform: translate(-50%, 10px) scale(0.97); display: inline-flex; align-items: center; gap: 9px; max-width: 520px; padding: 10px 14px 10px 11px; border-radius: 15px; background: var(--toast-bg); color: var(--toast-ink); font-size: 13px; font-weight: 550; letter-spacing: -0.004em; box-shadow: 0 22px 48px -14px rgba(0, 0, 0, 0.5), 0 0 0 0.5px rgba(255, 255, 255, 0.14); opacity: 0; pointer-events: none; transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-panel) var(--ease-spring); white-space: nowrap; }
+.toast.is-on { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.toast .toast-ic { width: 24px; height: 24px; border-radius: 8px; background: rgba(255, 255, 255, 0.14); display: inline-flex; align-items: center; justify-content: center; flex: none; color: #8fe3b6; }
+.spot-root[data-theme="dark"] .toast .toast-ic { background: rgba(0, 0, 0, 0.08); color: #0b7a4a; }
+.toast .toast-ic .glyph { width: 14px; height: 14px; }
+
+.spot-root.lens-mode .selection-glide.is-kbd { opacity: 1 !important; }

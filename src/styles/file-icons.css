@@ -1,0 +1,38 @@
+/* Windows shell icons resolved for file/folder results (src/lib/fileIcons.ts).
+   Render as bare icons in the existing row/tile footprint — no framed badge box — matching
+   how app icons sit on the glass. The drawn badges remain the loading/fallback state. */
+.file-os-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  pointer-events: none;
+}
+.file-os-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 1px 2px rgba(15, 25, 45, 0.24));
+}
+.spot-root[data-theme="dark"] .file-os-icon img {
+  filter: drop-shadow(0 1.5px 3px rgba(0, 0, 0, 0.42));
+}
+.pv-hero-file .pvf-tile .file-os-icon img {
+  filter: none;
+}
+.file-cell .fc-thumb.is-doc { padding: 0; }
+.file-cell .fc-thumb .file-os-icon { width: 72px; height: 72px; }
+.file-cell .fc-thumb > .badge { width: 72px; height: 72px; }
+.file-cell .fc-thumb .file-os-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  filter: drop-shadow(0 8px 16px rgba(15, 25, 45, 0.28));
+}

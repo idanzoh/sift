@@ -1,0 +1,110 @@
+/* Settings window: the HyperGlass settings surface inside its own (decorated) OS window. */
+
+.settings-root {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-optical-sizing: auto;
+  font-size: 14px;
+  line-height: 1.35;
+  background:
+    radial-gradient(90% 70% at 14% 8%, rgba(255, 214, 160, 0.42), transparent 52%),
+    radial-gradient(80% 80% at 88% 92%, rgba(84, 220, 255, 0.34), transparent 55%),
+    linear-gradient(135deg, #061329 0%, #0c3b83 34%, #1586cf 56%, #ffd19b 80%, #0a2250 100%);
+  user-select: none;
+}
+.settings-root[data-theme="dark"] {
+  background:
+    radial-gradient(90% 70% at 14% 8%, rgba(255, 170, 90, 0.16), transparent 52%),
+    radial-gradient(80% 80% at 88% 92%, rgba(52, 150, 220, 0.22), transparent 55%),
+    linear-gradient(135deg, #040a16 0%, #08224c 34%, #0c4f7c 56%, #6e4a34 82%, #06142c 100%);
+}
+.settings-root[data-material="clear"] { --glass-fallback: rgba(255, 255, 255, 0.42); }
+.settings-root[data-material="tinted"] { --glass-fallback: rgba(248, 250, 254, 0.80); }
+.settings-root[data-material="opaque"] { --glass-fallback: rgba(253, 254, 255, 0.96); }
+.settings-root[data-theme="dark"][data-material="clear"] { --glass-fallback: rgba(14, 20, 34, 0.68); }
+.settings-root[data-theme="dark"][data-material="tinted"] { --glass-fallback: rgba(16, 21, 32, 0.84); }
+.settings-root[data-theme="dark"][data-material="opaque"] { --glass-fallback: rgba(28, 31, 38, 0.97); }
+
+.settings-root .settings-shell {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0.02) 30%, rgba(255, 255, 255, 0.04)),
+    var(--glass-fallback);
+  -webkit-backdrop-filter: blur(46px) saturate(1.55);
+  backdrop-filter: blur(46px) saturate(1.55);
+}
+.settings-root .settings-ui { border-radius: 0; }
+.settings-root .st-body { min-height: 0; }
+.settings-root .st-main { height: 100%; overflow-y: auto; padding: 6px 26px 30px 24px; scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }
+.settings-root .st-main::-webkit-scrollbar { width: 9px; }
+.settings-root .st-main::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 9px; border: 3px solid transparent; background-clip: padding-box; }
+.settings-root .st-side { width: 216px; padding: 2px 10px 12px 12px; overflow-y: auto; }
+.settings-root .st-titlebar { height: 40px; }
+.settings-root .st-caption-btns { height: 40px; }
+.settings-root .st-cap { height: 40px; width: 44px; }
+.settings-root .st-head { margin-bottom: 10px; }
+.settings-root .st-h1 { font-size: 25px; }
+.settings-root .st-card { padding: 2px 14px 4px; margin-bottom: 10px; }
+.settings-root .st-row { min-height: 42px; padding: 7px 2px; }
+.settings-root .st-search input { user-select: text; }
+.settings-root .st-lede { max-width: 560px; }
+
+.st-warning { display: flex; align-items: flex-start; gap: 8px; padding: 9px 12px; margin-bottom: 10px; border-radius: 12px; background: color-mix(in srgb, var(--warning) 16%, transparent); color: var(--ink); box-shadow: inset 0 0 0 .5px var(--hair-2); font-size: 12px; line-height: 1.4; }
+.st-warning .glyph { width: 16px; height: 16px; flex: none; margin-top: 1px; color: var(--warning); }
+.st-note-ok { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; color: var(--success); }
+.st-key-recorder { display: inline-flex; align-items: center; gap: 5px; min-height: 29px; padding: 3px 9px; border-radius: 8px; background: var(--pill-bg); color: var(--ink); font-size: 11.5px; font-weight: 600; box-shadow: inset 0 0 0 .5px var(--hair); }
+.st-key-recorder.is-listening { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+.st-key-recorder kbd { height: 21px; min-width: 21px; font-size: 11px; border-radius: 6px; }
+.st-key-recorder.is-listening kbd { background: rgba(255, 255, 255, 0.22); border-color: transparent; color: inherit; }
+.st-look-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; padding: 6px 2px 10px; }
+.st-look-row { display: grid; grid-template-columns: 92px 1fr 34px; align-items: center; gap: 10px; font-size: 12px; font-weight: 550; color: var(--ink-2); }
+.st-look-row input[type="range"] { width: 100%; accent-color: var(--accent); height: 18px; cursor: pointer; }
+.st-look-row output { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 600; font-size: 11.5px; }
+.st-about-splash { display: flex; gap: 14px; align-items: center; padding: 12px 2px 14px; }
+.st-mono { font-family: var(--font-mono); font-size: 10.5px; overflow-wrap: anywhere; }
+.settings-root .st-switch { cursor: pointer; }
+.settings-root .st-nav-item, .settings-root .st-card button, .settings-root .st-main button { cursor: pointer; }
+.settings-root .st-material-desc { padding: 4px 2px 10px; font-size: 11.5px; color: var(--ink-3); line-height: 1.5; }
+.settings-root .st-mat-card { cursor: pointer; }
+
+.settings-toast { position: fixed; left: 50%; bottom: 22px; z-index: 80; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 9px; max-width: 520px; padding: 9px 14px 9px 10px; border-radius: 14px; background: var(--toast-bg); color: var(--toast-ink); font-size: 12.5px; font-weight: 550; box-shadow: 0 22px 48px -14px rgba(0, 0, 0, 0.5), 0 0 0 0.5px rgba(255, 255, 255, 0.14); white-space: nowrap; animation: toastIn 200ms var(--ease-spring); }
+.st-toast-ic { width: 22px; height: 22px; border-radius: 7px; background: rgba(255, 255, 255, 0.14); display: inline-flex; align-items: center; justify-content: center; flex: none; color: #8fe3b6; }
+.settings-root[data-theme="dark"] .st-toast-ic { background: rgba(0, 0, 0, 0.08); color: #0b7a4a; }
+.st-toast-ic .glyph { width: 13px; height: 13px; }
+@keyframes toastIn { 0% { opacity: 0; transform: translate(-50%, 8px) scale(0.97); } 100% { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+
+/* Plugins tab */
+.st-plugin-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px 2px; border-top: 1px solid var(--hair); }
+.st-plugin-row:first-of-type { border-top: 0; }
+.st-plugin-body { flex: 1; min-width: 0; }
+.st-plugin-line { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.st-plugin-name { font-size: 13px; font-weight: 620; color: var(--ink); white-space: nowrap; }
+.st-plugin-ver { font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.st-status-pill { display: inline-flex; align-items: center; gap: 5px; height: 21px; padding: 0 8px; border-radius: 7px; background: var(--pill-bg); font-size: 10.5px; font-weight: 650; color: var(--ink-2); }
+.st-status-pill .status-dot { width: 5px; height: 5px; }
+.st-status-running .status-dot { background: var(--success); box-shadow: 0 0 0 3px color-mix(in srgb, var(--success) 16%, transparent); }
+.st-status-failed .status-dot { background: var(--danger); box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 16%, transparent); }
+.st-status-starting .status-dot { background: var(--warning); box-shadow: 0 0 0 3px color-mix(in srgb, var(--warning) 16%, transparent); }
+.st-status-stopped .status-dot, .st-status-disabled .status-dot, .st-status-invalid .status-dot { background: var(--ink-3); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink-3) 16%, transparent); }
+.st-plugin-meta { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; font-size: 11.5px; color: var(--ink-3); line-height: 1.5; }
+.st-plugin-error { display: inline-flex; align-items: flex-start; gap: 5px; margin-top: 5px; font-size: 11px; color: var(--danger); line-height: 1.4; }
+.st-plugin-error .glyph { width: 12px; height: 12px; flex: none; margin-top: 1px; }
+.st-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.st-chip { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 6px; background: var(--pill-bg); font-size: 10.5px; font-weight: 600; color: var(--ink-2); }
+.st-chip-perm { background: color-mix(in srgb, var(--warning) 14%, transparent); color: var(--ink-2); }
+.st-plugin-path { margin-top: 5px; font-size: 10px; color: var(--ink-3); opacity: 0.8; overflow-wrap: anywhere; }
+.st-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 26px 18px 22px; text-align: center; }
+.st-empty-title { font-size: 13.5px; font-weight: 650; color: var(--ink); }
+.st-empty-sub { max-width: 480px; font-size: 12px; color: var(--ink-2); line-height: 1.55; }
+.st-empty .btn { margin-top: 4px; }
