@@ -567,10 +567,17 @@ fn build_item(entry: &AppEntry, score: f32, live_broken: bool) -> ResultItem {
                 entry.aumid.clone().unwrap_or_default()
             ),
         }
+    } else if let Some(shortcut) = entry
+        .shortcut_path
+        .clone()
+        .filter(|s| !s.trim().is_empty())
+    {
+        // Start Menu / desktop shortcuts: resolve the `.lnk` so its IconLocation (custom icon
+        // path + icon index) wins over the target executable's default icon, like Explorer.
+        IconRef::App { path: shortcut }
     } else if let Some(path) = entry
         .target
         .clone()
-        .or_else(|| entry.shortcut_path.clone())
         .or_else(|| entry.icon_path.clone())
     {
         IconRef::App { path }
@@ -896,6 +903,43 @@ mod tests {
             other => panic!("unexpected icon {other:?}"),
         }
         assert!(matches!(desktop.preview, PreviewData::Text { .. }));
+    }
+
+    #[test]
+    fn shortcut_entries_prefer_the_lnk_so_custom_icon_locations_apply() {
+        let mut shortcut_entry = entry(
+            "Custom Icon App",
+            Some(r"C:\Program Files\Vendor\app.exe"),
+            None,
+            &[],
+            false,
+        );
+        shortcut_entry.shortcut_path = Some(
+            r"C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Custom Icon App.lnk".into(),
+        );
+        let provider = ApplicationsProvider::with_entries(vec![shortcut_entry]);
+        let items = search(&provider, "custom icon");
+        assert_eq!(items[0].title, "Custom Icon App");
+        match &items[0].icon {
+            IconRef::App { path } => {
+                assert!(path.ends_with("Custom Icon App.lnk"), "unexpected icon path {path}");
+            }
+            other => panic!("unexpected icon {other:?}"),
+        }
+        // App Paths / system entries without a shortcut keep pointing at the executable.
+        let exe = fixture_exe("NoShortcut.exe");
+        let provider = ApplicationsProvider::with_entries(vec![entry(
+            "No Shortcut",
+            Some(&exe),
+            None,
+            &[],
+            false,
+        )]);
+        let items = search(&provider, "no shortcut");
+        match &items[0].icon {
+            IconRef::App { path } => assert_eq!(path, &exe),
+            other => panic!("unexpected icon {other:?}"),
+        }
     }
 
     #[test]

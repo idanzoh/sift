@@ -3,6 +3,7 @@ import { Glyph, AppIcon, ItemIcon, ClipIcon, Highlight, Keycaps } from "../lib/i
 import { GROUP_LABEL, type SpotItem } from "../lib/mock/data";
 import { REAL_ACTIONS, SUGGESTED_ACTIONS, type ActionDef } from "../lib/actions";
 import { clipboardPool, fileFamilyOf, realFilePasses } from "../lib/results";
+import { fileTypeLabel, shortcutHighlightQuery } from "../lib/shortcuts";
 import {
   formatFixedStockMoney,
   formatShares,
@@ -192,6 +193,7 @@ function Row({
   metaText?: string;
 }) {
   const sel = item.id === S.selectedId;
+  const hq = shortcutHighlightQuery(item, q);
   const stockMeta = item.metadata || {};
   const stockView = stockMeta.view || "";
   const watchlisted = item.kind === "stock" && stockMeta.watchlisted === "true";
@@ -201,7 +203,7 @@ function Row({
     (stockView === "positionRow" || stockView === "position");
   let meta = metaText || "";
   if (!meta && !noMeta) {
-    if (item.kind === "file") meta = [(item.fileType || "File").toUpperCase(), item.size].filter(Boolean).join(" · ");
+    if (item.kind === "file") meta = [fileTypeLabel(item), item.size].filter(Boolean).join(" · ");
     else if (item.kind === "folder") meta = "Folder";
     else if (item.kind === "engine") meta = item.engineLabel || "Search";
     else if (item.kind === "web" || item.kind === "wiki" || item.kind === "wiki-search") meta = "Web";
@@ -229,7 +231,7 @@ function Row({
       <span className="row-icon"><ItemIcon item={item} size={40} /></span>
       <span className="row-main">
         <span className="row-title">
-          <Highlight text={item.title} q={q} />
+          <Highlight text={item.title} q={hq} />
           {watchlisted ? (
             <span className="stock-row-star" title="On your watchlist" aria-label="On your watchlist">
               <Glyph name="star" size={11} />
@@ -244,7 +246,7 @@ function Row({
               <StockSub preview={item.preview} />
             )
           ) : (
-            <Highlight text={item.sub || ""} q={q} />
+            <Highlight text={item.sub || ""} q={hq} />
           )}
         </span>
       </span>
@@ -301,7 +303,7 @@ export function HomeBody({ S, ops }: P) {
           S.recentReal.map((item, i) => {
             const id = item.id;
             const sel = S.selectedId === id;
-            const meta = [item.provider, item.fileType ? item.fileType.toUpperCase() : ""].filter(Boolean).join(" · ");
+            const meta = [item.provider, item.fileType ? fileTypeLabel(item) : ""].filter(Boolean).join(" · ");
             return (
               <button
                 key={id}
@@ -497,7 +499,7 @@ function FileCell({ S, ops, item, idx, small }: { S: OverlayState; ops: OverlayO
   const meta =
     item.kind === "folder"
       ? "Folder"
-      : `${(item.fileType || "file").toUpperCase()}${item.size ? " · " + item.size : ""}`;
+      : [fileTypeLabel(item), item.size].filter(Boolean).join(" · ");
   return (
     <button
       type="button"

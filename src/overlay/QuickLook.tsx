@@ -2,6 +2,13 @@ import React, { useEffect, useLayoutEffect, useRef } from "react";
 import { Glyph, ItemIcon } from "../lib/icons";
 import { playQuickLookIn, takeQuickLookOrigin, type ZoomOrigin } from "../lib/motion";
 import { canQuickLookItem, fileFamilyOf } from "../lib/results";
+import {
+  SHORTCUT_FORMAT_LABEL,
+  SHORTCUT_KIND_LABEL,
+  SHORTCUT_TYPE_LABEL,
+  isShortcutFile,
+  shortcutDisplayPath,
+} from "../lib/shortcuts";
 import type { SpotItem } from "../lib/mock/data";
 import type { OverlayOps } from "./model";
 
@@ -26,18 +33,21 @@ function RealQuickLookBody({ item }: { item: SpotItem }) {
   const meta = item.metadata || {};
   const pvFile = pv && pv.type === "file" ? pv : null;
   const family = fileFamilyOf(item);
+  const shortcut = isShortcutFile(item);
   const kindLabel =
     item.kind === "folder"
       ? "Folder"
-      : family === "pdf"
-        ? "PDF document"
-        : family === "image"
-          ? "Image"
-          : family === "media"
-            ? "Media file"
-            : family === "doc"
-              ? "Document"
-              : (item.fileType || "file").toUpperCase();
+      : shortcut
+        ? SHORTCUT_KIND_LABEL
+        : family === "pdf"
+          ? "PDF document"
+          : family === "image"
+            ? "Image"
+            : family === "media"
+              ? "Media file"
+              : family === "doc"
+                ? "Document"
+                : (item.fileType || "file").toUpperCase();
   const sizeText = pvFile?.sizeBytes != null ? formatBytes(pvFile.sizeBytes) : meta.sizeBytes ? formatBytes(Number(meta.sizeBytes)) : item.size || "—";
   const modifiedText = pvFile?.modifiedUnix
     ? new Date(pvFile.modifiedUnix * 1000).toLocaleString(undefined, { year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })
@@ -47,11 +57,11 @@ function RealQuickLookBody({ item }: { item: SpotItem }) {
   const pathText = pvFile?.path || item.path || meta.path || "";
   const facts: Array<[string, string]> = [
     ["Kind", kindLabel],
-    ["Format", item.kind === "folder" ? "Folder" : (item.fileType || pvFile?.kind || "—").toString().toUpperCase()],
+    ["Format", item.kind === "folder" ? "Folder" : shortcut ? SHORTCUT_FORMAT_LABEL : (item.fileType || pvFile?.kind || "—").toString().toUpperCase()],
     ["Size", sizeText],
     ["Modified", modifiedText],
   ];
-  if (pathText) facts.push(["Location", pathText]);
+  if (pathText) facts.push(["Location", shortcut ? shortcutDisplayPath(pathText) : pathText]);
   if (item.snippet) facts.push(["Match", "Indexed content"]);
 
   const textPreview = pv && pv.type === "text" ? pv : null;
@@ -164,7 +174,7 @@ export function QuickLook({
   const pv = item.preview;
   const pvFile = pv && pv.type === "file" ? pv : null;
   const metaParts = [
-    item.kind === "folder" ? "Folder" : (item.fileType || pvFile?.kind || "File").toString().toUpperCase(),
+    item.kind === "folder" ? "Folder" : isShortcutFile(item) ? SHORTCUT_TYPE_LABEL : (item.fileType || pvFile?.kind || "File").toString().toUpperCase(),
     pvFile?.sizeBytes != null ? formatBytes(pvFile.sizeBytes) : item.size || "",
     pvFile?.modifiedUnix
       ? new Date(pvFile.modifiedUnix * 1000).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" })

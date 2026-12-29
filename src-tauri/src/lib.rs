@@ -232,6 +232,7 @@ pub fn run() {
             commands::set_search_engines,
             commands::open_url,
             commands::get_file_icons,
+            commands::get_app_icons,
             commands::dismiss_overlay,
             commands::set_overlay_panel_height,
             commands::open_settings,

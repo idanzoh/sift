@@ -102,16 +102,22 @@ A fast Windows search launcher with a refractive glass interface, built in Rust 
   settings tiles with a warning state; any plugin can attach `iconState` to a result (see
   [docs/plugin-development.md](docs/plugin-development.md)). State is never color-only — every
   state carries a glyph badge and accessible label.
-- **Real Windows shell file icons** — file, image and folder results (rows, lists, the preview
-  tile and Quick Look) use the actual Windows shell icon for the file type/association (PDF, Word,
-  Excel, archives, audio, folders, `.exe`, `.lnk`, unknown extensions, etc.) instead of a drawn
-  badge. `sift-platform::icons` extracts extension icons through
-  `SHGetFileInfoW(SHGFI_USEFILEATTRIBUTES)` + the jumbo system image list and per-path icons
-  through `IShellItemImageFactory::GetImage`, recovers straight alpha via black/white GDI renders,
-  encodes PNG data URLs, and caches extension icons for the process plus a bounded per-path cache.
-  The overlay batches requests in one async `get_file_icons` IPC call per size bucket, keeps the
-  drawn badge until the icon arrives (no layout shift), and falls back to the drawn badge in
-  web/harness previews or when extraction fails.
+- **Real Windows shell icons (files, folders and applications)** — file, image, folder and
+  application results (rows, lists, the preview tile and Quick Look) use the actual Windows shell
+  icon instead of a drawn badge or monogram tile. `sift-platform::icons` extracts extension icons
+  through `SHGetFileInfoW(SHGFI_USEFILEATTRIBUTES)` + the jumbo system image list, per-path icons
+  through `IShellItemImageFactory::GetImage`, and application icons from `.lnk` shortcuts
+  (`IconLocation` path + index, then target, then AUMID, then the shell-rendered shortcut),
+  `.exe`/icon containers (`SHDefExtractIconW` / `PrivateExtractIconsW`, icon-index aware), and
+  packaged apps (`shell:AppsFolder\…` shell items incl. known-folder entries). Icons recover
+  straight alpha via black/white GDI renders, trim transparent padding and center/scale content to
+  fill the tile, encode PNG data URLs, and cache extension, per-path and application lookups in
+  bounded process-lifetime caches. The overlay batches requests in async `get_file_icons` and
+  `get_app_icons` IPC calls per size bucket (64/128/256 px), keeps the drawn fallback until the
+  icon arrives (no layout shift), and falls back to it in web/harness previews or when extraction
+  fails (e.g. `ms-settings:` items). Shortcut (`.lnk`) file results display the Explorer-style
+  friendly title, `Shortcut · Application` type label and location with the `.lnk` suffix hidden,
+  while opening, Show in File Explorer and Copy Path keep the real `.lnk` path.
 
 ## Repository layout
 

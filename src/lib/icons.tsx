@@ -4,7 +4,7 @@ import { GLYPHS } from "./glyphs";
 import { APP_ICON_COLORS, appIconKey, appIconMarkup, fileThumb, folderMarkup, WIKIPEDIA_MARKUP } from "./mock/graphics";
 import type { ClipItem, SpotItem } from "./mock/data";
 import type { IconDirection, IconState, IconTone } from "./types";
-import { useFileIcon } from "./fileIcons";
+import { useAppIcon, useFileIcon } from "./fileIcons";
 
 export function Glyph({ name, size = 19, className = "", strokeWidth = 1.8 }: { name: string; size?: number; className?: string; strokeWidth?: number }) {
   const inner = GLYPHS[name] ?? DESIGN_ICON_INNER[name] ?? "";
@@ -89,10 +89,25 @@ function FileBackedIcon({ item, size, fallback }: { item: SpotItem; size: number
   return <>{fallback}</>;
 }
 
+/** Real Windows shell icon for application results (`IconRef::App`); keeps the drawn tile until resolved. */
+function AppBackedIcon({ path, size, fallback }: { path: string; size: number; fallback: React.ReactNode }) {
+  const url = useAppIcon(path, size);
+  if (url) {
+    return (
+      <span className="file-os-icon app-os-icon" style={{ width: size, height: size }} aria-hidden="true">
+        <img src={url} alt="" draggable={false} />
+      </span>
+    );
+  }
+  return <>{fallback}</>;
+}
+
 function ItemIconBase({ item, size = 40 }: { item: SpotItem; size?: number }) {
   switch (item.kind) {
-    case "app":
-      return <AppIcon id={item.appId || "sift"} size={size} />;
+    case "app": {
+      const fallback = <AppIcon id={item.appId || "sift"} size={size} />;
+      return item.iconPath ? <AppBackedIcon path={item.iconPath} size={size} fallback={fallback} /> : fallback;
+    }
     case "image":
       return (
         <FileBackedIcon

@@ -43,6 +43,10 @@ export interface FileIconRequestItem {
   kind?: string;
 }
 
+export interface AppIconRequestItem {
+  path: string;
+}
+
 export interface PanelSizeReport {
   width: number;
   height: number;
@@ -61,6 +65,8 @@ export const ipc = {
   getPreview: (itemId: string) => invoke<PreviewData>("get_preview", { itemId }),
   getFileIcons: (items: FileIconRequestItem[], size: number) =>
     invoke<Record<string, string>>("get_file_icons", { items, size }),
+  getAppIcons: (items: AppIconRequestItem[], size: number) =>
+    invoke<Record<string, string>>("get_app_icons", { items, size }),
   getIndexStatus: () => invoke<IndexStatus>("get_index_status"),
   startIndexing: () => invoke<IndexStatus>("start_indexing"),
   stopIndexing: () => invoke<IndexStatus>("stop_indexing"),

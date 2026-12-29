@@ -51,6 +51,8 @@ export interface SpotItem {
   boost?: number;
   quickLookable?: boolean;
   appId?: string;
+  /** OS icon source for application results (`IconRef::App { path }`: `.lnk`, `.exe` or AUMID). */
+  iconPath?: string;
   fileType?: string;
   art?: string;
   pages?: number;

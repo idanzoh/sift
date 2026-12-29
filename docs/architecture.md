@@ -262,6 +262,7 @@ Transport: Tauri 2 `invoke` commands + events. No HTTP, no remote content, no `w
 | `perform_action` | `{ itemId, actionId }` | `ActionOutcome` | Executes primary/contextual action. |
 | `get_preview` | `{ itemId }` | `PreviewData` | Preview pane / Quick Look payload. |
 | `get_file_icons` | `{ items: [{ path, ext?, kind? }], size }` | `{ [path]: dataUrl }` | Batch-resolves Windows shell icons for visible file/folder/image results on a blocking worker; `size` is snapped to 64/128/256 px. Failures are omitted (frontend keeps its drawn badge). |
+| `get_app_icons` | `{ items: [{ path }], size }` | `{ [path]: dataUrl }` | Batch-resolves Windows shell icons for application results (`IconRef::App { path }`: `.lnk` shortcuts, `.exe`/icon containers, packaged AUMIDs) on a blocking worker; `size` is snapped to 64/128/256 px. Failures are omitted (frontend keeps its drawn application tile). |
 | `get_config` | — | `AppConfig` | Current in-memory config. |
 | `get_runtime_status` | — | `RuntimeStatus` | Effective hotkey/attempts, startup state, paths, providers, last backdrop, warnings. |
 | `set_hotkey` | `{ binding }` | `RuntimeStatus` (or error string) | Parses/normalizes binding, registers, persists, emits `config://changed`. Keeps old binding on failure. |
@@ -271,49 +272,85 @@ Transport: Tauri 2 `invoke` commands + events. No HTTP, no remote content, no `w
 | `open_settings` | — | — | Hide overlay, show/focus Settings. |
 | `quit_app` | — | — | Exit process. |
 
-### File & folder icons (Windows shell)
+### File, folder & application icons (Windows shell)
 
 `IconRef::File { path }` results carry a real filesystem path in `PreviewData::File.path` and
 `metadata.path`; `src/overlay/Overlay.tsx` maps that into `SpotItem.path` (plus `fileType` from
 `metadata.ext`/the path). Any result whose `icon` is `IconRef::File` — including file-indexed
 `.exe`/`.lnk` results (category `application`), music, contact/email/event files and documents —
-is treated as file-backed (`kind: "file"` unless folder) so it renders the shell icon, while
-`IconRef::App` application results keep the drawn AppIcon tile. `ItemIcon` keeps the drawn
-document/folder/image badge as its immediate placeholder and asks `useFileIcon`
-(`src/lib/fileIcons.ts`) for the OS icon. The hook coalesces all visible requests into one
-`get_file_icons` call per pixel-size bucket (`iconRequestSize`: `ceil(logicalSize * devicePixelRatio)`
-→ 64 / 128 / 256), caches results (including misses) in memory, and ignores stale
-responses/cleans up on unmount. Rows (40 px), the 52 px app/file lists, Quick Look (20/54 px), the
-Files-mode grid cards (72 px) and the 86 px preview tile share the same component, so they all get
-the shell icon without layout shift; web/harness previews (`isTauriRuntime()` false) keep drawn
-badges.
+is treated as file-backed (`kind: "file"` unless folder) so it renders the shell icon.
+`IconRef::App { path }` application results keep `path` in `SpotItem.iconPath` (`path` is the
+Start Menu `.lnk`, the executable, or `shell:AppsFolder\…`/AUMID) and render the real OS icon in
+rows, the Apps list/grid, the preview hero tile, Quick Look and the query hint, falling back to
+the drawn `AppIcon` tile only until resolution or when extraction fails (`ms-settings:` items,
+protocol URIs, broken shortcuts). `ItemIcon` keeps the drawn document/folder/image badge or app
+tile as its immediate placeholder. `useFileIcon` and `useAppIcon` (`src/lib/fileIcons.ts`)
+coalesce all visible requests into one `get_file_icons` / `get_app_icons` call per kind and
+pixel-size bucket (`iconRequestSize`: `ceil(logicalSize * devicePixelRatio * 1.35)` → 64 / 128 /
+256, so 40 px rows use 64 px and the 52 px list / 86 px preview tile use 128 px sources), cache
+results (including misses) in memory, and ignore stale responses/clean up on unmount. Rows
+(40 px), the 52 px app/file lists, Quick Look (20/54 px), the Files-mode grid cards (72 px) and
+the 86 px preview tile share the same component, so they all get the shell icon without layout
+shift; web/harness previews (`isTauriRuntime()` false) keep drawn badges. Application icons stay
+as transparent PNGs rendered bare inside the 40/52/86 px footprint (no framed badge box).
 
 When a file-backed result also carries a live-state `iconState` (SPOT-19), `ItemIcon`'s state
 wrapper composes with it: the shell icon renders inside `.icon-state` with its tone ring/tint
 (`.icon-state-tint`) and corner glyph badge, so state and OS icons work together (a file-backed
 tile with a state gets both the real shell icon and the semantic tone badge).
 
-Backend (`crates/sift-platform/src/icons.rs`, command in `src-tauri/src/commands.rs`):
+Shortcut (`.lnk`) file results keep the real path in `SpotItem.path`, `metadata.path`,
+`PreviewData::File.path` and the Open / Show in File Explorer / Copy Path actions, but present a
+friendly display like Explorer: `FileIndexProvider` (`build_result_item` and `recent`) strips the
+`.lnk` extension from the result title (`rustyfiles.lnk` → `rustyfiles`) and labels it
+`Shortcut · Application`; `src/lib/shortcuts.ts` does the same for row/grid badges
+(`Shortcut · Application` instead of `LNK`), preview and Quick Look Kind/Format facts
+(`Shortcut` / `Application`), the visible Location path (`.lnk` suffix hidden), and highlight
+queries (a `rustyfiles.lnk` query highlights the visible `rustyfiles` title). Search matching is
+unchanged and still accepts the full filename including `.lnk`.
+
+Backend (`crates/sift-platform/src/icons.rs`, commands in `src-tauri/src/commands.rs`):
 
 - **Per-extension type icon (fast, no disk touch):** `SHGetFileInfoW` with
   `SHGFI_USEFILEATTRIBUTES | SHGFI_SYSICONINDEX` on a synthetic name (`sift.<ext>`, or
   `folder` with `FILE_ATTRIBUTE_DIRECTORY`) and `SHGetImageList(SHIL_JUMBO)` → `IImageList::GetIcon`
-  (256 px system image list), with a 32 px `SHGFI_ICON | SHGFI_LARGEICON` fallback. Cached for the
-  process lifetime by `(folder? | ext, size)` (max 256 entries). The icon follows the user's
-  Windows associations.
+  (256 px system image list), falling back to `SHIL_EXTRALARGE` (48 px) and then a 32 px
+  `SHGFI_ICON | SHGFI_LARGEICON`. Cached for the process lifetime by `(folder? | ext, size)`
+  (max 256 entries). The icon follows the user's Windows associations.
 - **Per-path lookup:** for folders and extensions that may embed/customize their icon (`exe`,
   `lnk`, `ico`, `cur`, `ani`, `msi`, `msc`, `cpl`, `scr`, `dll`, `sys`, `com`, `pif`, `url`,
-  `appref-ms`, `library-ms`, `website`, `theme`) plus extension-less files,
+  `appref-ms`, `library-ms`, `website`, `theme`) plus extension-less files, `.exe`/icon containers
+  use icon-index-aware extraction (`SHDefExtractIconW`, then `PrivateExtractIconsW`), `.lnk`
+  resolves through its `IconLocation`/target, and everything else uses
   `IShellItemImageFactory::GetImage` with `SIIGBF_ICONONLY` on the real path. Missing paths or
   failed extraction fall back to the extension/type icon; missing folders fall back to the
   standard folder type icon. Results are cached in a FIFO path cache (max 512 entries); failures
   are cached as misses so typing/scrolling does not re-extract.
-- **Conversion:** icons are drawn with `DrawIconEx` onto two 32bpp DIB sections (black and white
-  backgrounds), then straight-alpha RGBA is solved from the two renders (works for both 32bpp
-  alpha icons and legacy masks, with no black-box halo); `IShellItemImageFactory` HBITMAPs are read
-  via `GetDIBits` and converted BGRA→RGBA. PNG encoding uses the workspace's existing `png` crate
-  and a tiny built-in base64 encoder; the returned data URLs are `data:image/png;base64,…`
-  (typically a few KB at 128 px). Shell/COM/GDI failures return `None`/are omitted — never panic.
+- **Application icons (`resolve_app_batch` / `get_app_icons`):** `IconRef::App { path }` is
+  classified into shortcut (`*.lnk`), icon resource (`.exe`, `.dll`, `.ico`, `.cpl`, …), AUMID
+  (`shell:AppsFolder\…`, bare `Package!App` or `Microsoft.AutoGenerated.{GUID}`, known-folder
+  entries like `{1AC14E77-…}\MdSched.exe`), existing file/folder (shell item), or unsupported
+  (`ms-settings:`, URLs, missing paths). Shortcuts parse through `shell::resolve_shortcut`
+  (`IShellLinkW` → target, `icon_path` + `icon_index`, AUMID): the shortcut's `IconLocation`
+  (environment-expanded path + index, ignored when it points back at a `.lnk`) wins, then the
+  resolved target, then the packaged AUMID, then the shell-rendered `.lnk` item. Executables and
+  icon containers extract at the requested size with `SHDefExtractIconW` (large icon size =
+  bucket, correct 256/128/48/32 variant selection), then `PrivateExtractIconsW`, then the shell
+  item. Packaged apps resolve through `SHCreateItemFromParsingName("shell:AppsFolder\…")` +
+  `IShellItemImageFactory::GetImage`; known-folder-relative IDs resolve the GUID with
+  `SHGetKnownFolderPath` and extract the file. App icons are cached in a bounded FIFO (max 512
+  entries) keyed by `(lowercase path, size)` with misses cached too.
+- **Quality & optical sizing:** icons are drawn with `DrawIconEx` onto two 32bpp DIB sections
+  (black and white backgrounds), then straight-alpha RGBA is solved from the two renders (works
+  for both 32bpp alpha icons and legacy masks, with no black-box halo); `IShellItemImageFactory`
+  HBITMAPs are read via `GetDIBits` and converted BGRA→RGBA. `normalize_icon_rgba` finds the visible
+  alpha bounds, centers the content and, when the source icon has padding, scales it (aspect
+  preserved, premultiplied-alpha area/bilinear resampling) until its major axis fills 94% of the
+  output tile — so padded `.ico`/shell resources share the same optical size as Explorer/Start
+  without clipping. Type icons are drawn at the 256 px jumbo size and normalized down to the
+  requested bucket; PNG encoding uses the workspace's existing `png` crate and a tiny built-in
+  base64 encoder; the returned data URLs are `data:image/png;base64,…` (typically a few KB).
+  Shell/COM/GDI failures return `None`/are omitted — never panic.
 
 ### Events (`src-tauri/src/overlay.rs`)
 
@@ -625,7 +662,7 @@ feature IDs or scope.
 | --- | --- | --- | --- |
 | `sift-core` | `model.rs`, `query.rs`, `engine.rs`, `provider.rs`, `config.rs`, `hotkey.rs`, `paths.rs`, `error.rs` | `store/`, `index/`, `extract/`, `text/`, `query/`, `rank/`, `suggest/`, `search/`, `config/`, `error.rs` | Split as WP-03/WP-05 land; `query.rs`/`engine.rs` become `query/` + `search/` + `rank/`; `provider.rs` traits move to the §5.2 `Provider` contract in `search/`. |
 | `sift-providers` | `lib.rs`, `placeholder.rs` | `providers/`, `apps/`, `settings/`, `fonts/`, `calculator/`, `dictionary/`, `web/`, `browser/`, `connectors/`, `actions/`, `clipboard/`, `preview/`, `images/`, `data/` | One module per provider as they are built; `register_builtin` stays the wiring point. |
-| `sift-platform` | `hotkey.rs`, `windowing.rs`, `screen.rs`, `startup.rs`, `shell.rs`, `icons.rs`, `lib.rs` | `window.rs` (styles, foreground, monitor/DPI, virtual desktop, rounded/acrylic), `hotkey.rs`, `tray.rs`, `clipboard.rs`, `drag.rs`, `shell.rs`, `icons.rs`, `thumbs.rs`, `ocr.rs`, `pdf.rs`, `uia.rs`, `power.rs`, `startup.rs`, `single_instance.rs`, `paths.rs`, `winrt.rs`, `capture/` (glass backdrop, P1) | `windowing.rs` → `window.rs` (same API) when the platform grows; `screen.rs` is the BitBlt capture primitives (HyperGlass captures natively in `rf-glass`); `icons.rs` implements shell file icons (extension + path lookups, PNG data URLs, caches). |
+| `sift-platform` | `hotkey.rs`, `windowing.rs`, `screen.rs`, `startup.rs`, `shell.rs`, `icons.rs`, `lib.rs` | `window.rs` (styles, foreground, monitor/DPI, virtual desktop, rounded/acrylic), `hotkey.rs`, `tray.rs`, `clipboard.rs`, `drag.rs`, `shell.rs`, `icons.rs`, `thumbs.rs`, `ocr.rs`, `pdf.rs`, `uia.rs`, `power.rs`, `startup.rs`, `single_instance.rs`, `paths.rs`, `winrt.rs`, `capture/` (glass backdrop, P1) | `windowing.rs` → `window.rs` (same API) when the platform grows; `screen.rs` is the BitBlt capture primitives (HyperGlass captures natively in `rf-glass`); `icons.rs` implements shell icons for files/folders and applications (extension + path lookups, `.lnk` IconLocation/exe/AUMID app resolution, optical normalization, PNG data URLs, caches). |
 | `src-tauri` | `lib.rs`, `main.rs`, `overlay.rs`, `commands.rs`, `tray.rs`, `state.rs`, `logging.rs` | `main.rs`, `state.rs`, `windows.rs`, `commands/{search,browse,actions,clipboard,preview,settings,connectors,window,diagnostics}.rs`, `events.rs`, `updater.rs`, `tray.rs` | Split `commands.rs` per domain when the command count grows; `overlay.rs` becomes `windows.rs` / glass module. |
 | `src` | `overlay/`, `settings/`, `components/{GlassPanel,SearchBar,ResultList,PanelFooter,Icons}`, `lib/{ipc,types}.ts`, `styles/{tokens,base}.css` | `components/{GlassSurface,SearchField,TokenChip,FilterChips,ModeStrip,ResultRow,SectionHeader,PreviewPane,Cards/*,QuickLook,ActionForm,QuickKeyPill,ContextMenu,Toast,EmptyState}`, `features/{search,browse,quicklook,settings,dictionary,onboarding}`, `stores/`, `i18n/` | Rename placeholder components (`GlassPanel`→`GlassSurface`, `SearchBar`→`SearchField`, `ResultList`→`ResultRow`/sections) with the UI build-out; token names stay stable per `design/README.md`. |
 | `crates/rf-glass` | vendored HyperGlass crate | not in §5.1 (added after the audit) | Keep as a vendored MIT crate; glass-layer code lives here, not in `sift-platform`. |

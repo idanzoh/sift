@@ -328,19 +328,16 @@ impl FileIndexProvider {
                     + crate::rank::recency_score(modified_ms, now) * 0.25
                     + if last_used.is_some() { 0.15 } else { 0.0 };
                 let path = entry.path.clone();
+                let (title, type_label) = file_display(&entry.name, &entry.kind, None, &path);
                 let mut item = ResultItem::new(
                     format!("file:{}", entry.source_id),
-                    entry.name.clone(),
+                    title,
                     category_for_kind(&entry.kind),
                     IconRef::File { path: path.clone() },
                     score.min(1.0),
                     FILE_PROVIDER_ID,
                 )
-                .with_subtitle(format!(
-                    "{} · {}",
-                    parent_display(&path),
-                    entry.kind_label
-                ));
+                .with_subtitle(format!("{} · {}", parent_display(&path), type_label));
                 item.actions = file_actions(&path);
                 item.preview = PreviewData::File {
                     path: path.clone(),
@@ -1183,23 +1180,52 @@ fn parent_display(path: &str) -> String {
         .unwrap_or_else(|| path.to_string())
 }
 
+fn strip_lnk_suffix(name: &str) -> Option<&str> {
+    let lower = name.to_ascii_lowercase();
+    let stem_len = lower.strip_suffix(".lnk")?.len();
+    if stem_len == 0 {
+        return None;
+    }
+    name.get(..stem_len)
+}
+
+fn is_shortcut_entry(name: &str, kind: &str, ext: Option<&str>, path: &str) -> bool {
+    if kind.eq_ignore_ascii_case("folder") {
+        return false;
+    }
+    ext.is_some_and(|e| e.eq_ignore_ascii_case("lnk"))
+        || strip_lnk_suffix(name).is_some()
+        || path.to_ascii_lowercase().ends_with(".lnk")
+}
+
+/// Visible title and type label for a file entry. Shortcut (`.lnk`) files hide the extension and
+/// show a friendly type label, while the real path stays in metadata, preview, and actions.
+fn file_display(name: &str, kind: &str, ext: Option<&str>, path: &str) -> (String, String) {
+    if is_shortcut_entry(name, kind, ext, path) {
+        let title = strip_lnk_suffix(name).unwrap_or(name);
+        (title.to_string(), "Shortcut · Application".to_string())
+    } else {
+        (name.to_string(), kind_label(kind).to_string())
+    }
+}
+
 fn build_result_item(scored: &ScoredRow, snippet: Option<String>, _config: &AppConfig) -> ResultItem {
     let row = &scored.row;
     let path = row
         .path
         .clone()
         .unwrap_or_else(|| display_path(Path::new(&row.source_id)));
-    let kind_label = kind_label(&row.kind);
+    let (title, type_label) = file_display(&row.name, &row.kind, row.ext.as_deref(), &path);
     let parent = parent_display(&path);
     let size_part = row.size.map(crate::rank::format_size);
     let subtitle = match size_part {
-        Some(size) => format!("{parent} · {kind_label} · {size}"),
-        None => format!("{parent} · {kind_label}"),
+        Some(size) => format!("{parent} · {type_label} · {size}"),
+        None => format!("{parent} · {type_label}"),
     };
     let category = row.result_category();
     let mut item = ResultItem::new(
         format!("file:{}", row.source_id),
-        row.name.clone(),
+        title,
         category,
         IconRef::File { path: path.clone() },
         scored.score,
@@ -1484,5 +1510,86 @@ mod tests {
         assert_eq!(items.len(), 1);
         assert_eq!(items[0].provider, "files");
         assert_eq!(items[0].actions[0].kind, ActionKind::Open);
+    }
+
+    #[test]
+    fn shortcut_files_hide_lnk_extension_in_title_and_type_label() {
+        let (dir, store, provider) = setup();
+        let root = dir.path();
+        let now = crate::store::now_ms();
+        add_file(&store, root, "rustyfiles.lnk", None, now);
+        add_file(&store, root, "report.txt", Some("plain"), now - 1000);
+        let config = content_config();
+
+        // Searching the full filename, `.lnk` included, still finds the shortcut.
+        let full = run(&provider, "rustyfiles.lnk", &config);
+        assert_eq!(full.items.len(), 1);
+        let item = &full.items[0];
+        let real_path = root.join("rustyfiles.lnk").to_string_lossy().replace('/', "\\");
+        assert_eq!(item.id, format!("file:{}", crate::store::path_key(&root.join("rustyfiles.lnk"))));
+        assert_eq!(item.title, "rustyfiles");
+        let subtitle = item.subtitle.clone().unwrap();
+        assert!(subtitle.contains("Shortcut · Application"), "{subtitle}");
+        assert!(!subtitle.to_ascii_lowercase().contains(".lnk"), "{subtitle}");
+        assert_eq!(item.metadata.get("path").map(String::as_str), Some(real_path.as_str()));
+        assert_eq!(item.metadata.get("ext").map(String::as_str), Some("lnk"));
+        match &item.preview {
+            PreviewData::File { path, .. } => assert_eq!(path, &real_path),
+            other => panic!("expected file preview, got {other:?}"),
+        }
+        assert!(item
+            .actions
+            .iter()
+            .any(|a| matches!(&a.kind, ActionKind::CopyText { text } if text == &real_path)));
+        assert!(item.actions.iter().any(|a| a.kind == ActionKind::RevealInExplorer));
+
+        // The stripped display name also matches.
+        let stem = run(&provider, "rustyfiles", &config);
+        assert_eq!(stem.items.len(), 1);
+        assert_eq!(stem.items[0].title, "rustyfiles");
+
+        // Regular files keep their full title and kind label.
+        let plain = run(&provider, "report.txt", &config);
+        assert_eq!(plain.items.len(), 1);
+        assert_eq!(plain.items[0].title, "report.txt");
+        let plain_sub = plain.items[0].subtitle.clone().unwrap();
+        assert!(plain_sub.contains("Text"), "{plain_sub}");
+        assert!(!plain_sub.contains("Shortcut"), "{plain_sub}");
+
+        // The recents shelf uses the same display title/label and keeps the real path for actions.
+        store
+            .record_usage(
+                &crate::store::path_key(&root.join("rustyfiles.lnk")),
+                Some("file"),
+                1.0,
+                now,
+            )
+            .unwrap();
+        let recent = provider.recent(10).unwrap();
+        let lnk_recent = recent.iter().find(|i| i.id == item.id).cloned().unwrap();
+        assert_eq!(lnk_recent.title, "rustyfiles");
+        let recent_sub = lnk_recent.subtitle.clone().unwrap();
+        assert!(recent_sub.contains("Shortcut · Application"), "{recent_sub}");
+        assert!(!recent_sub.to_ascii_lowercase().contains(".lnk"), "{recent_sub}");
+        assert!(lnk_recent
+            .actions
+            .iter()
+            .any(|a| matches!(&a.kind, ActionKind::CopyText { text } if text == &real_path)));
+    }
+
+    #[test]
+    fn lnk_display_helpers_are_case_insensitive_and_skip_folders() {
+        assert_eq!(strip_lnk_suffix("RustyFiles.LNK"), Some("RustyFiles"));
+        assert_eq!(strip_lnk_suffix("plain.txt"), None);
+        assert_eq!(strip_lnk_suffix(".lnk"), None);
+        let (title, label) = file_display("TOOL.LnK", "application", Some("lnk"), "C:\\x\\TOOL.LnK");
+        assert_eq!(title, "TOOL");
+        assert_eq!(label, "Shortcut · Application");
+        let (title, label) = file_display("archive.lnk", "folder", Some("lnk"), "C:\\x\\archive.lnk");
+        assert_eq!(title, "archive.lnk");
+        assert_eq!(label, "Folder");
+        let (title, label) = file_display("report.pdf", "pdf", Some("pdf"), "C:\\x\\report.pdf");
+        assert_eq!(title, "report.pdf");
+        assert_eq!(label, "PDF");
     }
 }
