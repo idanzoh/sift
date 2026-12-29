@@ -2,6 +2,12 @@ import React from "react";
 import { Glyph, AppIcon, ItemIcon, appColor } from "../lib/icons";
 import type { SpotItem } from "../lib/mock/data";
 import { fileFamilyOf } from "../lib/results";
+import {
+  SHORTCUT_FORMAT_LABEL,
+  SHORTCUT_KIND_LABEL,
+  isShortcutFile,
+  shortcutDisplayPath,
+} from "../lib/shortcuts";
 import type { OverlayOps, PreviewEntry } from "./model";
 import { StockCard } from "./StockCard";
 import { EngineCard } from "./EngineCard";
@@ -39,6 +45,7 @@ function extOfItem(item: SpotItem): string {
 
 function familyLabel(item: SpotItem): string {
   if (item.kind === "folder") return "Folder";
+  if (isShortcutFile(item)) return SHORTCUT_KIND_LABEL;
   const ext = extOfItem(item);
   const base = fileFamilyOf(item);
   if (base === "image" || base === "pdf" || base === "media") return base === "media" ? "Media" : FAMILY_LABEL[base];
@@ -50,6 +57,7 @@ function familyLabel(item: SpotItem): string {
 }
 
 function RealFileHero({ item }: { item: SpotItem }) {
+  const shortcut = isShortcutFile(item);
   const ext = extOfItem(item).toUpperCase();
   const kind = familyLabel(item);
   const name = item.title.replace(/\.[a-z0-9]{1,8}$/i, "");
@@ -58,8 +66,10 @@ function RealFileHero({ item }: { item: SpotItem }) {
       <div className="pvf-glow" aria-hidden="true" />
       <div className="pvf-tile"><ItemIcon item={item} size={86} /></div>
       <div className="pvf-foot">
-        <span className="pvf-ext">{item.kind === "folder" ? "Folder" : ext || "FILE"}</span>
-        <span className="pvf-kind">{kind}</span>
+        <span className="pvf-ext">
+          {item.kind === "folder" ? "Folder" : shortcut ? SHORTCUT_KIND_LABEL.toUpperCase() : ext || "FILE"}
+        </span>
+        <span className="pvf-kind">{shortcut ? SHORTCUT_FORMAT_LABEL : kind}</span>
       </div>
       <div className="pvf-name" aria-hidden="true">{name}</div>
     </div>
@@ -75,12 +85,13 @@ function MetaRow({ k, v, cls = "" }: { k: string; v: string; cls?: string }) {
   );
 }
 
-function HeroApp({ appId, chip }: { appId: string; chip?: string }) {
+function HeroApp({ item, chip }: { item: SpotItem; chip?: string }) {
+  const appId = item.appId || "sift";
   return (
     <div className="pv-hero pv-hero-app" style={{ ["--app-color" as string]: appColor(appId) }}>
       <div className="hero-glow" />
       <div className="hero-badges">{chip ? <span className="hero-chip">{chip}</span> : null}</div>
-      <AppIcon id={appId} size={92} />
+      <ItemIcon item={item} size={92} />
     </div>
   );
 }
@@ -296,7 +307,7 @@ export function PreviewPane({ entry, showMore, ops }: { entry: PreviewEntry | nu
       if (d.example) extra = <div><div className="pv-sec-title">Example</div><p className="pv-quote">“{d.example}”</p></div>;
       if (d.synonyms.length) extraFacts = [["Synonyms", d.synonyms.join(", ")]];
     } else if (item.kind === "app") {
-      hero = <HeroApp appId={item.appId || "sift"} chip={item.provider || "Application"} />;
+      hero = <HeroApp item={item} chip={item.provider || "Application"} />;
       facts = [["Category", "Application"], ["Source", item.provider || "Start menu"], ["Match", item.sub || "—"], ["Action", primaryLabel]];
       if (pv && pv.type === "text") extra = <div><div className="pv-sec-title">Launch details</div><p className="pv-snippet" style={{ whiteSpace: "pre-line" }}>{pv.body}</p></div>;
     } else if (item.kind === "setting") {
@@ -311,6 +322,7 @@ export function PreviewPane({ entry, showMore, ops }: { entry: PreviewEntry | nu
       if (pv && pv.type === "text") extra = <div><div className="pv-sec-title">Settings page</div><p className="pv-snippet" style={{ whiteSpace: "pre-line" }}>{pv.body}</p></div>;
     } else if ((item.kind === "file" || item.kind === "image" || item.kind === "folder") && (!pv || pv.type === "file" || pv.type === "none")) {
       const ext = extOfItem(item);
+      const shortcut = isShortcutFile(item);
       const pvFile = pv && pv.type === "file" ? pv : null;
       const meta = item.metadata || {};
       const sizeText = pvFile?.sizeBytes != null ? formatBytes(pvFile.sizeBytes) : meta.sizeBytes ? formatBytes(Number(meta.sizeBytes)) : item.size || "—";
@@ -320,11 +332,12 @@ export function PreviewPane({ entry, showMore, ops }: { entry: PreviewEntry | nu
           ? new Date(Number(meta.modifiedMs)).toLocaleString(undefined, { year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })
           : item.modified || "—";
       hero = <RealFileHero item={item} />;
+      const location = pvFile?.path || item.path || item.sub || "—";
       facts = [
         ["Kind", familyLabel(item)],
-        ["Format", ext ? ext.toUpperCase() : "—"],
+        ["Format", shortcut ? SHORTCUT_FORMAT_LABEL : ext ? ext.toUpperCase() : "—"],
         ["Size", sizeText],
-        ["Location", pvFile?.path || item.path || item.sub || "—"],
+        ["Location", shortcut ? shortcutDisplayPath(location) : location],
       ];
       extraFacts = [
         ["Modified", modified],

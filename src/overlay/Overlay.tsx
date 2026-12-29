@@ -19,7 +19,7 @@ import {
 } from "../lib/results";
 import { MATERIAL_LOOKS, loadPrefs, savePrefPartial } from "../lib/mock/prefs";
 import { readUiStorage, writeUiStorage } from "../lib/storage";
-import { Glyph, AppIcon } from "../lib/icons";
+import { Glyph, AppIcon, ItemIcon } from "../lib/icons";
 import type { AppConfig, LayoutPayload, PreviewData, ResultAction, ResultCategory, ResultItem, SearchFacet, SearchResponse, SearchSection } from "../lib/types";
 import {
   ActionsBody,
@@ -38,6 +38,7 @@ import { QuickLook } from "./QuickLook";
 import { QuickKeysSheet, quickKeysShownActions } from "./QuickKeysSheet";
 import { StockPositionEditor, type StockEditorResult, type StockEditorState, type StockPositionInput } from "./StockEditor";
 import { parsePositionMeta } from "../lib/stock";
+import { shortcutDisplayTitle } from "../lib/shortcuts";
 import type { Mode, OverlayOps, OverlayState, PreviewEntry, QuickKeyCapture, SelectOptions } from "./model";
 import {
   MOTION,
@@ -368,6 +369,7 @@ function mapRealItem(r: ResultItem): RealHit {
         : isFileBacked && r.category !== "file" && r.category !== "folder" && r.category !== "document"
           ? "file"
           : kind;
+  const iconPath = r.icon.type === "app" ? r.icon.path : undefined;
   const sizeBytes =
     meta.sizeBytes != null && meta.sizeBytes !== ""
       ? Number(meta.sizeBytes)
@@ -384,12 +386,15 @@ function mapRealItem(r: ResultItem): RealHit {
     id: r.id,
     kind: itemKind,
     group,
-    title: r.title,
+    title: isFileish
+      ? shortcutDisplayTitle({ kind: itemKind, title: r.title, fileType, path: filePath || undefined })
+      : r.title,
     sub: r.subtitle || (isCalc ? r.badge || r.provider : r.provider),
     fileType,
     path: filePath || undefined,
     desc: r.badge || r.provider,
     appId,
+    iconPath,
     quickLookable: isFileish && !!r.preview && r.preview.type === "file",
     keywords: Object.values(meta),
     settingTab: settingsTab,
@@ -471,7 +476,7 @@ function hintForRealItem(top: SpotItem): QueryHint | null {
   if (top.kind === "stock") return { type: "stock", label: "Stock", glyph: "chart" };
   if (top.kind === "dictionary") return { type: "dict", label: "Dictionary", glyph: "wiki" };
   if (top.kind === "setting") return { type: "setting", label: "Settings", glyph: "gear" };
-  if (top.kind === "app") return { type: "app", label: top.title, appId: top.appId };
+  if (top.kind === "app") return { type: "app", label: top.title, appId: top.appId, item: top };
   if (top.kind === "file" || top.kind === "image") return { type: "file", label: top.kind === "image" ? "Image" : "Document", glyph: "doc" };
   if (top.kind === "folder") return { type: "folder", label: "Folder", glyph: "files" };
   if (top.kind === "action") return { type: "action", label: top.title, glyph: "actions" };
@@ -2640,7 +2645,7 @@ export function Overlay() {
     res.hint.type === "calc" ? (
       <span className="query-hint is-calc">{res.calc?.formatted.includes("=") ? res.calc?.formatted : `= ${res.calc?.formatted}`}</span>
     ) : res.hint.type === "app" && res.hint.appId ? (
-      <span className="query-hint"><AppIcon id={res.hint.appId} size={17} /><span className="qh-text">{res.hint.label}</span></span>
+      <span className="query-hint">{res.hint.item ? <ItemIcon item={res.hint.item} size={17} /> : <AppIcon id={res.hint.appId} size={17} />}<span className="qh-text">{res.hint.label}</span></span>
     ) : (
       <span className="query-hint">
         <Glyph name={res.hint.glyph || hintFallbackGlyph[res.hint.type] || "search"} size={15} />

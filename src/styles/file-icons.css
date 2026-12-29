@@ -1,6 +1,6 @@
-/* Windows shell icons resolved for file/folder results (src/lib/fileIcons.ts).
+/* Windows shell icons resolved for file/folder and application results (src/lib/fileIcons.ts).
    Render as bare icons in the existing row/tile footprint — no framed badge box — matching
-   how app icons sit on the glass. The drawn badges remain the loading/fallback state. */
+   how app icons sit on the glass. The drawn badges/tiles remain the loading/fallback state. */
 .file-os-icon {
   display: inline-flex;
   flex: none;
@@ -24,6 +24,19 @@
 .pv-hero-file .pvf-tile .file-os-icon img {
   filter: none;
 }
+.pv-hero-app .file-os-icon {
+  position: relative;
+  z-index: 1;
+}
+.pv-hero-app .file-os-icon img {
+  filter: drop-shadow(0 16px 24px rgba(8, 14, 32, 0.42));
+}
+.spot-root[data-theme="dark"] .pv-hero-app .file-os-icon img {
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.5));
+}
+.query-hint .file-os-icon img {
+  filter: none;
+}
 .file-cell .fc-thumb.is-doc { padding: 0; }
 .file-cell .fc-thumb .file-os-icon { width: 72px; height: 72px; }
 .file-cell .fc-thumb > .badge { width: 72px; height: 72px; }
@@ -35,4 +48,10 @@
   background: transparent;
   box-shadow: none;
   filter: drop-shadow(0 8px 16px rgba(15, 25, 45, 0.28));
+}
+
+/* Windows application icons resolved through get_app_icons share the bare shell-icon slot;
+   the drawn AppIcon tile stays behind until the PNG arrives. */
+.app-os-icon {
+  flex: none;
 }

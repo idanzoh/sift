@@ -80,6 +80,8 @@ pub struct LnkInfo {
     pub arguments: String,
     pub working_dir: Option<String>,
     pub icon_path: Option<String>,
+    /// Icon index returned by `IShellLinkW::GetIconLocation` (negative values are resource IDs).
+    pub icon_index: i32,
     pub description: Option<String>,
     pub aumid: Option<String>,
 }
@@ -130,6 +132,7 @@ pub fn resolve_shortcut(path: &Path) -> Option<LnkInfo> {
             let icon = from_wide(&buf);
             if !icon.trim().is_empty() {
                 info.icon_path = Some(icon);
+                info.icon_index = icon_index;
             }
         }
 

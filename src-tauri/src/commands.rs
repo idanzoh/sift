@@ -13,7 +13,7 @@ use sift_core::search_engines::{
 };
 use sift_core::provider::IndexStatus;
 use sift_core::{AppConfig, FileIndexProvider, HotkeyBinding, IndexingConfig, OpenAt, SearchEngine, SearchOptions};
-use sift_platform::icons::FileIconRequest;
+use sift_platform::icons::{AppIconRequest, FileIconRequest};
 use sift_platform::startup;
 use sift_plugins::{PluginInfo, PluginManager};
 use tauri::{AppHandle, Manager, State};
@@ -751,6 +751,25 @@ pub async fn get_file_icons(
     tauri::async_runtime::spawn_blocking(move || resolver.resolve_batch(&items, size))
         .await
         .map_err(|err| format!("file icon task failed: {err}"))
+}
+
+/// Batch-resolve Windows shell icons for the application results currently shown
+/// (`IconRef::App { path }`: `.lnk` shortcuts, `.exe`/icon containers, packaged AUMIDs).
+///
+/// Runs on a blocking worker so shortcut/shell extraction never stalls search or the UI thread.
+/// The resolver caches resolved app icons (and misses) in a bounded cache; unresolvable items
+/// are omitted so the frontend keeps its drawn application tile.
+#[tauri::command]
+pub async fn get_app_icons(
+    state: State<'_, AppState>,
+    items: Vec<AppIconRequest>,
+    size: u32,
+) -> Result<HashMap<String, String>, String> {
+    let resolver = state.icons.clone();
+    let items: Vec<AppIconRequest> = items.into_iter().take(200).collect();
+    tauri::async_runtime::spawn_blocking(move || resolver.resolve_app_batch(&items, size))
+        .await
+        .map_err(|err| format!("app icon task failed: {err}"))
 }
 
 /// Change where Sift opens (`activeDisplay` | `nearPointer` | `lastPosition`): persists the
